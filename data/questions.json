@@ -1,0 +1,1816 @@
+{
+  "objective": [
+    {
+      "id": "OBJ-001",
+      "topicId": "T01",
+      "blockNumber": 1,
+      "difficulty": "basico",
+      "questionType": "definicion",
+      "prompt": "¿Qué condición hidráulica fundamental define a todo canal abierto frente a un conducto a presión?",
+      "options": [
+        "Solo transporta caudales en régimen laminar y subcrítico.",
+        "Posee superficie libre expuesta a la presión atmosférica y fluye por acción de la gravedad.",
+        "Mantiene velocidad constante a lo largo de toda su longitud independientemente de la pendiente.",
+        "Siempre presenta sección transversal abierta en su parte superior sin techo sólido."
+      ],
+      "correctIndex": 1,
+      "explanation": "Un canal abierto se define por tener superficie libre a presión atmosférica constante (P_man = 0) movida por gravedad; incluso un tubo cerrado parcialmente lleno actúa como canal abierto."
+    },
+    {
+      "id": "OBJ-002",
+      "topicId": "T01",
+      "blockNumber": 1,
+      "difficulty": "intermedio",
+      "questionType": "completar",
+      "prompt": "Una alcantarilla circular instalada bajo un camino que circula al 65 % de su diámetro interior trabaja hidráulicamente como:",
+      "options": [
+        "Un sifón invertido de flujo confinado bajo línea piezométrica.",
+        "Un canal abierto porque presenta superficie libre a presión atmosférica.",
+        "Un flujo espacialmente variado con presión manométrica positiva en la clave.",
+        "Un conducto cerrado a presión gobernado por Hazen-Williams."
+      ],
+      "correctIndex": 1,
+      "explanation": "Al circular parcialmente llena existe una interfaz agua-aire sometida a P_atm; por tanto se analiza hidráulicamente como canal abierto."
+    },
+    {
+      "id": "OBJ-003",
+      "topicId": "T01",
+      "blockNumber": 1,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "Respecto a la franja de protección lateral en cursos de agua, ¿cuál es la distinción correcta según lo enfatizado en clase?",
+      "options": [
+        "Solo las tuberías a presión poseen faja marginal y los ríos tienen camino de vigilancia.",
+        "Tanto los ríos como todos los canales rurales deben tener faja marginal intangible idéntica.",
+        "La faja marginal se diseña únicamente para almacenar agua durante máximas avenidas.",
+        "Un río posee faja marginal natural, mientras un canal artificial contempla camino de vigilancia para operación y mantenimiento."
+      ],
+      "correctIndex": 3,
+      "explanation": "En clase se distinguió claramente: el cauce natural (río) posee faja marginal natural; un canal artificial de conducción proyecta camino de vigilancia (bien público para O y M, aunque algunos canales rurales no lo tengan)."
+    },
+    {
+      "id": "OBJ-004",
+      "topicId": "T02",
+      "blockNumber": 1,
+      "difficulty": "intermedio",
+      "questionType": "interpretacion",
+      "prompt": "Si en un punto de una tubería de conducción la presión manométrica se vuelve exactamente igual a cero (P_int = P_atm), ¿qué ocurre físicamente?",
+      "options": [
+        "La Línea de Energía cae por debajo de la rasante del tubo provocando cavitación inmediata.",
+        "El número de Reynolds disminuye automáticamente por debajo de 2000 convirtiendo el flujo en laminar.",
+        "La Línea de Gradiente Hidráulico coincide con la tubería y el flujo pasa a comportarse como superficie libre por gravedad.",
+        "Se produce un golpe de ariete de sobrepresión positiva tipo Joukowsky."
+      ],
+      "correctIndex": 2,
+      "explanation": "Cuando P/γ = 0, la LGH (z + P/γ) desciende hasta coincidir con la elevación del conducto y el agua deja de estar presurizada, pasando a escurrir por gravedad a pelo libre."
+    },
+    {
+      "id": "OBJ-005",
+      "topicId": "T02",
+      "blockNumber": 1,
+      "difficulty": "avanzado",
+      "questionType": "aplicacion",
+      "prompt": "¿Qué conjunto de riesgos se presenta cuando la presión atmosférica externa supera a la presión interna del fluido en una tubería (P_man < 0)?",
+      "options": [
+        "Aplastamiento en tuberías flexibles, succión de aire por fisuras, cavitación y posible ruptura de columna líquida.",
+        "Incremento del factor de Manning y transición inmediata hacia régimen laminar.",
+        "Reducción de rugosidad absoluta, aumento de radio hidráulico y flujo supercrítico.",
+        "Acumulación de sedimentos nutritivos y formación de ondas estacionarias."
+      ],
+      "correctIndex": 0,
+      "explanation": "Cuando la LGH cae debajo del eje físico del tubo (vacío parcial), aparecen riesgo de aplastamiento estructural, entrada de aire por juntas que detiene el flujo, y cavitación al alcanzar la presión de vapor."
+    },
+    {
+      "id": "OBJ-006",
+      "topicId": "T02",
+      "blockNumber": 1,
+      "difficulty": "basico",
+      "questionType": "completar",
+      "prompt": "En una sección transversal de tubería a presión, la distancia vertical entre la Línea de Energía (LE) y la Línea de Gradiente Hidráulico (LGH) equivale exactamente a:",
+      "options": [
+        "La pérdida de carga por fricción acumulada desde la captación.",
+        "La altura o carga de velocidad αV²/(2g).",
+        "La cota topográfica respecto al nivel de referencia.",
+        "La altura de presión piezométrica P/γ."
+      ],
+      "correctIndex": 1,
+      "explanation": "Por definición de Bernoulli, LE = z + P/γ + αV²/(2g) y LGH = z + P/γ; su diferencia vertical es siempre la altura cinética αV²/(2g)."
+    },
+    {
+      "id": "OBJ-007",
+      "topicId": "T02",
+      "blockNumber": 1,
+      "difficulty": "intermedio",
+      "questionType": "clasificacion",
+      "prompt": "¿Cuándo se clasifica una tubería como hidráulicamente lisa en flujo turbulento?",
+      "options": [
+        "Cuando el número de Reynolds es menor a 2000 y la pérdida depende solo de la viscosidad.",
+        "Cuando la subcapa laminar viscosa cubre por completo las asperezas internas ε de la pared.",
+        "Cuando el diámetro interior coincide exactamente con el diámetro nominal comercial.",
+        "Cuando las protuberancias de rugosidad rompen la subcapa viscosa y f solo depende de ε/D."
+      ],
+      "correctIndex": 1,
+      "explanation": "Si el espesor de la subcapa laminar viscosa supera la altura media de rugosidad (δ > ε), las asperezas quedan sumergidas en flujo laminar viscoso y la pared se comporta como hidráulicamente lisa."
+    },
+    {
+      "id": "OBJ-008",
+      "topicId": "T02",
+      "blockNumber": 1,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "Según los apuntes de clase sobre pérdidas de carga locales en tuberías e instalaciones sanitarias, ¿qué accesorio abierto parcialmente produce las mayores pérdidas?",
+      "options": [
+        "Una entrada abocinada bien redondeada desde un reservorio.",
+        "Un codo suave de gran radio de curvatura a 45°.",
+        "Una válvula esférica o de globo parcialmente cerrada / estrangulada.",
+        "Una válvula de compuerta completamente abierta."
+      ],
+      "correctIndex": 2,
+      "explanation": "En el cuaderno y tablas de pérdidas menores se destaca que las válvulas de cierre/estrangulación (válvula esférica parcialmente cerrada / globo) generan los coeficientes K más elevados."
+    },
+    {
+      "id": "OBJ-009",
+      "topicId": "T02",
+      "blockNumber": 1,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "¿Qué diferencia operativa distingue la fórmula de Joukowsky de la de Michaud en el análisis de golpe de ariete?",
+      "options": [
+        "Joukowsky solo aplica a canales abiertos rectangulares y Michaud a canales trapezoidales.",
+        "Joukowsky calcula pérdidas por fricción en tuberías lisas y Michaud pérdidas en codos.",
+        "Joukowsky evalúa cierre rápido (tc < 2L/a) produciendo máxima sobrepresión; Michaud evalúa cierre lento (tc > 2L/a) donde la onda queda parcialmente amortiguada.",
+        "Joukowsky estima el tirante conjugado del resalto y Michaud la altura del borde libre."
+      ],
+      "correctIndex": 2,
+      "explanation": "El tiempo crítico de retorno de la onda es 2L/a; maniobras más rápidas que 2L/a alcanzan el pico máximo ΔH = aΔV/g (Joukowsky), mientras cierres lentos siguen Michaud."
+    },
+    {
+      "id": "OBJ-010",
+      "topicId": "T03",
+      "blockNumber": 1,
+      "difficulty": "basico",
+      "questionType": "completar",
+      "prompt": "En un sistema de dos o más tuberías conectadas en paralelo entre dos nudos comunes A y B, se cumple obligatoriamente que:",
+      "options": [
+        "El caudal circulante es idéntico en cada una de las ramas paralelas.",
+        "La velocidad media es la misma en todos los diámetros aunque sean distintos.",
+        "La pérdida de carga entre A y B es idéntica para todas las ramas y el caudal total es la suma de los caudales parciales.",
+        "Las pérdidas locales solo se contabilizan en el ramal de mayor diámetro."
+      ],
+      "correctIndex": 2,
+      "explanation": "Todas las ramas en paralelo comparten las mismas cotas piezométricas en los nudos A y B (igual pérdida de energía Δh_AB) y por continuidad Q_total = ΣQ_i."
+    },
+    {
+      "id": "OBJ-011",
+      "topicId": "T03",
+      "blockNumber": 1,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "¿Qué caracteriza a una red abierta (ramificada) frente a un circuito cerrado (mallas) en abastecimiento de agua?",
+      "options": [
+        "Las redes abiertas trabajan siempre a gravedad sin tuberías llenas y los circuitos cerrados con canales.",
+        "Las redes cerradas no requieren cumplir continuidad en los nudos.",
+        "En redes abiertas se aplica Hardy-Cross obligatoriamente y en mallas cerradas solo Manning.",
+        "Las redes abiertas son típicas de abastecimiento rural sin anillos; los circuitos cerrados forman mallas típicas de redes urbanas."
+      ],
+      "correctIndex": 3,
+      "explanation": "Según los apuntes del curso, los sistemas rurales emplean redes abiertas/ramificadas y las ciudades redes cerradas en malla (analizadas por Hardy-Cross o Newton-Raphson)."
+    },
+    {
+      "id": "OBJ-012",
+      "topicId": "T04",
+      "blockNumber": 2,
+      "difficulty": "basico",
+      "questionType": "definicion",
+      "prompt": "¿Cómo se define integralmente la Seguridad Hídrica según lo trabajado en el curso?",
+      "options": [
+        "Capacidad de garantizar y cuidar el recurso hídrico en cantidad y calidad adecuadas, preservando el balance ecológico y protegiendo frente a riesgos hídricos.",
+        "Construcción exclusiva de reservorios para el sector agrario sin restricciones ambientales.",
+        "Aumento permanente de la pendiente de los canales para evitar todo tipo de sedimentos.",
+        "Propiedad privada de fuentes subterráneas para garantizar el suministro industrial."
+      ],
+      "correctIndex": 0,
+      "explanation": "La seguridad hídrica articula cuatro pilares clave vistos en clase y diapositivas: cantidad, calidad, cuidado del balance ecológico/ecosistemas y gestión de riesgos hídricos."
+    },
+    {
+      "id": "OBJ-013",
+      "topicId": "T04",
+      "blockNumber": 2,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "En zonas costeras de alta demanda agrícola y urbana, ¿qué fenómeno ocurre cuando se sobreexplotan los pozos de agua subterránea?",
+      "options": [
+        "Intrusión salina de agua de mar hacia el acuífero dulce.",
+        "Reducción del albedo superficial por carbono negro.",
+        "Transformación del flujo turbulento en flujo crítico.",
+        "Incremento automático del caudal ecológico de los ríos andinos."
+      ],
+      "correctIndex": 0,
+      "explanation": "Al descender el nivel freático del acuífero costero por bombeo excesivo, el agua marina densa penetra tierra adentro contaminando el acuífero (intrusión salina)."
+    },
+    {
+      "id": "OBJ-014",
+      "topicId": "T04",
+      "blockNumber": 2,
+      "difficulty": "basico",
+      "questionType": "completar",
+      "prompt": "La extrema asimetría hídrica del Perú se manifiesta en que:",
+      "options": [
+        "La vertiente del Pacífico alberga a la mayor parte de la población con una fracción mínima del agua disponible, mientras el Atlántico concentra la gran mayoría del recurso.",
+        "Toda la demanda energética es de tipo consuntivo.",
+        "El país ocupa los últimos lugares mundiales en disponibilidad total de agua dulce.",
+        "La vertiente del Pacífico posee casi el 98 % del agua nacional y la menor población."
+      ],
+      "correctIndex": 0,
+      "explanation": "El Perú tiene abundante agua global pero pésimamente distribuida: el Pacífico concentra ~65 % de la población con ~2 % del agua y el Atlántico ~97.7 % del recurso."
+    },
+    {
+      "id": "OBJ-015",
+      "topicId": "T05",
+      "blockNumber": 2,
+      "difficulty": "intermedio",
+      "questionType": "clasificacion",
+      "prompt": "¿Cuál es la secuencia en cascada correcta en que evoluciona una sequía?",
+      "options": [
+        "Meteorológica → Agrícola → Hidrológica → Socioeconómica.",
+        "Socioeconómica → Meteorológica → Hidrológica → Agrícola.",
+        "Hidrológica → Meteorológica → Agrícola → Socioeconómica.",
+        "Agrícola → Hidrológica → Meteorológica → Aridez."
+      ],
+      "correctIndex": 0,
+      "explanation": "Primero faltan las lluvias (meteorológica), luego se seca la humedad del suelo afectando cultivos (agrícola), después bajan ríos y embalses (hidrológica) y finalmente impacta a la sociedad (socioeconómica)."
+    },
+    {
+      "id": "OBJ-016",
+      "topicId": "T05",
+      "blockNumber": 2,
+      "difficulty": "intermedio",
+      "questionType": "definicion",
+      "prompt": "¿Por qué el carbono negro depositado en glaciares andinos como el Quelccaya acelera la desglaciación?",
+      "options": [
+        "Aumenta la presión atmosférica sobre la superficie libre del glaciar.",
+        "Neutraliza la fuerza de gravedad disminuyendo el escurrimiento superficial.",
+        "Oscurece la superficie nevada reduciendo su albedo, lo que incrementa la absorción de radiación solar.",
+        "Transforma la sequía meteorológica en aridez permanente en menos de una semana."
+      ],
+      "correctIndex": 2,
+      "explanation": "El carbono negro (hollín antrópico) reduce la reflectividad o albedo del hielo blanco; al volverse más oscuro absorbe más calor solar y se funde más rápido."
+    },
+    {
+      "id": "OBJ-017",
+      "topicId": "T05",
+      "blockNumber": 2,
+      "difficulty": "basico",
+      "questionType": "definicion",
+      "prompt": "¿Cuál es el objetivo principal del caudal ecológico dentro de una cuenca?",
+      "options": [
+        "Garantizar la máxima eficiencia hidráulica de las tuberías a presión.",
+        "Reemplazar el borde libre de los canales revestidos durante huaycos.",
+        "Evitar que las válvulas de purga de un sifón se obstruyan con lodos.",
+        "Mantener un caudal mínimo circulante en el cauce natural para sostener la vida y funciones del ecosistema."
+      ],
+      "correctIndex": 3,
+      "explanation": "El caudal ecológico es el gasto mínimo reservado en el río o fuente natural para preservar la flora, fauna y equilibrio ecológico del sistema."
+    },
+    {
+      "id": "OBJ-018",
+      "topicId": "T05",
+      "blockNumber": 2,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "¿Qué diferencia conceptual existe entre variabilidad climática (como El Niño y La Niña) y cambio climático?",
+      "options": [
+        "La variabilidad climática solo ocurre en la costa y el cambio climático solo en la sierra.",
+        "La variabilidad climática comprende oscilaciones periódicas naturales alrededor de un promedio; el cambio climático es una alteración persistente de largo plazo en las tendencias.",
+        "No existe diferencia técnica entre ambos términos en hidrología.",
+        "El fenómeno El Niño pertenece al cambio climático irreversible y la sequía a la aridez."
+      ],
+      "correctIndex": 1,
+      "explanation": "Oscilaciones naturales interanuales como ENOS (El Niño/La Niña) son variabilidad climática; la modificación sostenida de medias y extremos a lo largo de décadas corresponde al cambio climático."
+    },
+    {
+      "id": "OBJ-019",
+      "topicId": "T06",
+      "blockNumber": 3,
+      "difficulty": "basico",
+      "questionType": "normativa",
+      "prompt": "Según el Art. 2 de la Ley N.° 29338 (Ley de Recursos Hídricos), la naturaleza jurídica del agua en el Perú establece que:",
+      "options": [
+        "Puede comprarse y venderse libremente entre juntas de usuarios agrarios.",
+        "Pertenece al propietario del terreno donde nace el manantial siempre que lo inscriba.",
+        "Es patrimonio de la Nación, de dominio público inalienable e imprescriptible; no existe propiedad privada sobre el agua.",
+        "Es administrada exclusivamente por las municipalidades distritales sin intervención estatal."
+      ],
+      "correctIndex": 2,
+      "explanation": "El Art. 2 de la Ley 29338 declara taxativamente que el agua es patrimonio de la Nación y bien de uso público inalienable e imprescriptible: no hay propiedad privada sobre el agua."
+    },
+    {
+      "id": "OBJ-020",
+      "topicId": "T06",
+      "blockNumber": 3,
+      "difficulty": "intermedio",
+      "questionType": "normativa",
+      "prompt": "Dentro de la estructura institucional de la Ley N.° 29338, ¿qué órgano resuelve en segunda instancia administrativa las apelaciones contra resoluciones locales?",
+      "options": [
+        "El Ministerio de Transportes y Comunicaciones (MTC).",
+        "La Junta Administradora de Servicios de Saneamiento (JASS).",
+        "La Administración Local de Agua (ALA).",
+        "La Autoridad Administrativa del Agua (AAA)."
+      ],
+      "correctIndex": 3,
+      "explanation": "La ALA actúa como primera instancia local; la AAA es el órgano desconcentrado regional por gran cuenca que supervisa y resuelve en segunda instancia."
+    },
+    {
+      "id": "OBJ-021",
+      "topicId": "T06",
+      "blockNumber": 3,
+      "difficulty": "basico",
+      "questionType": "normativa",
+      "prompt": "¿Qué establece el Principio de Gestión Integrada Participativa por Cuencas Hidrográficas de la Ley N.° 29338?",
+      "options": [
+        "Solo los usuarios agrarios tienen derecho a participar en el Consejo de Cuenca.",
+        "La cuenca hidrográfica es la unidad territorial básica de gestión, por encima de límites político-administrativos.",
+        "Cada distrito administra independientemente el tramo de río que cruza su territorio.",
+        "Las cuencas reguladas no requieren PGRHC."
+      ],
+      "correctIndex": 1,
+      "explanation": "La gestión del agua toma como unidad física y territorial la cuenca hidrográfica, superando fronteras distritales o regionales y coordinando a todos los actores."
+    },
+    {
+      "id": "OBJ-022",
+      "topicId": "T07",
+      "blockNumber": 3,
+      "difficulty": "basico",
+      "questionType": "normativa",
+      "prompt": "De acuerdo con el Art. 35 de la Ley N.° 29338, ¿cuál es el orden estricto de prioridad en las clases de uso del agua?",
+      "options": [
+        "1.° Uso Poblacional, 2.° Uso Primario, 3.° Uso Productivo.",
+        "1.° Uso Agrario, 2.° Uso Poblacional, 3.° Uso Primario.",
+        "1.° Uso Energético, 2.° Uso Poblacional, 3.° Uso Primario.",
+        "1.° Uso Primario, 2.° Uso Poblacional, 3.° Uso Productivo."
+      ],
+      "correctIndex": 3,
+      "explanation": "El Art. 35 establece el orden inalterable: 1.° Primario (supervivencia directa en fuente), 2.° Poblacional (agua potable en redes) y 3.° Productivo (agrario, energético, industrial, etc.)."
+    },
+    {
+      "id": "OBJ-023",
+      "topicId": "T07",
+      "blockNumber": 3,
+      "difficulty": "intermedio",
+      "questionType": "normativa",
+      "prompt": "Una empresa constructora requiere captar agua de un río durante 14 meses exclusivamente para preparar concreto en la ejecución de una obra vial. Según la Ley N.° 29338, ¿qué derecho corresponde solicitar?",
+      "options": [
+        "Uso Primario libre sin trámite por tratarse de una obra pública.",
+        "Autorización de uso de agua (Art. 62), por ser temporal para ejecución de estudios u obras hasta por dos años.",
+        "Licencia de uso productivo indefinida vinculada a la carretera.",
+        "Permiso de uso eventual para épocas de superávit agrario."
+      ],
+      "correctIndex": 1,
+      "explanation": "El Art. 62 regula la Autorización de uso de agua con plazo determinado (máximo 2 años, prorrogable una vez) exclusivamente para ejecución de estudios, obras o lavado de suelos."
+    },
+    {
+      "id": "OBJ-024",
+      "topicId": "T07",
+      "blockNumber": 3,
+      "difficulty": "avanzado",
+      "questionType": "normativa",
+      "prompt": "¿Qué diferencia esencial existe entre un Permiso de uso de agua (Art. 58) y una Licencia de uso (Art. 47)?",
+      "options": [
+        "El permiso solo aplica a consumo humano y la licencia solo a minería.",
+        "No tienen diferencia legal; ambos se extinguen automáticamente al cambiar la estación.",
+        "El permiso dura exactamente dos años y la licencia solo seis meses.",
+        "El permiso es de ejercicio eventual sujeto a épocas de superávit hídrico tras cubrir licencias; la licencia es un derecho estable para uso permanente mientras subsista la actividad."
+      ],
+      "correctIndex": 3,
+      "explanation": "La licencia otorga un derecho firme e indeterminado sobre el volumen asignado; el permiso (Art. 58) es de ejercicio eventual únicamente cuando hay excedentes/superávit después de atender a los licenciatarios."
+    },
+    {
+      "id": "OBJ-025",
+      "topicId": "T07",
+      "blockNumber": 3,
+      "difficulty": "intermedio",
+      "questionType": "clasificacion",
+      "prompt": "¿Cuál de las siguientes actividades representa un uso PRODUCTIVO NO CONSUNTIVO del agua?",
+      "options": [
+        "Abastecimiento de agua potable en redes urbanas mediante EPS.",
+        "Consumo de agua en procesos químicos evaporativos de minería.",
+        "Generación de energía en una central hidroeléctrica devolviendo el agua al cauce.",
+        "Riego agrícola por gravedad de un valle interandino."
+      ],
+      "correctIndex": 2,
+      "explanation": "El uso hidroenergético (al igual que navegación o recreación) aprovecha la energía del agua sin consumir su volumen y la devuelve al río en condiciones similares."
+    },
+    {
+      "id": "OBJ-026",
+      "topicId": "T07",
+      "blockNumber": 3,
+      "difficulty": "intermedio",
+      "questionType": "normativa",
+      "prompt": "Según los Arts. 70 y 71 de la Ley N.° 29338, ¿qué ocurre si el titular de una licencia deja de usar el agua durante dos años consecutivos sin justificación?",
+      "options": [
+        "Opera la caducidad como causal de extinción del derecho de uso y el volumen revierte al dominio del Estado.",
+        "La licencia se transforma automáticamente en uso primario.",
+        "Solo se aplica una multa administrativa pero la licencia permanece perpetua.",
+        "El derecho pasa automáticamente a la municipalidad distrital."
+      ],
+      "correctIndex": 0,
+      "explanation": "El no ejercicio injustificado del derecho durante dos años consecutivos (o acumulados en cinco) produce caducidad (Art. 71), causal de extinción bajo el Art. 70."
+    },
+    {
+      "id": "OBJ-027",
+      "topicId": "T08",
+      "blockNumber": 3,
+      "difficulty": "intermedio",
+      "questionType": "normativa",
+      "prompt": "En el Reglamento Nacional de Edificaciones (RNE), ¿qué estima el Método de Hunter dentro de la norma IS.010?",
+      "options": [
+        "El caudal máximo probable considerando que los aparatos sanitarios interiores no operan simultáneamente al 100 %.",
+        "El diámetro de enrocado a la salida de alcantarillas carreteras.",
+        "La fuerza tractiva crítica de canales trapezoidales sin revestir.",
+        "El volumen de agua que requiere el Canal de Panamá por esclusa."
+      ],
+      "correctIndex": 0,
+      "explanation": "La norma IS.010 (instalaciones sanitarias en edificaciones) emplea las Unidades de Gasto de Hunter para determinar el caudal máximo probable simultáneo de diseño."
+    },
+    {
+      "id": "OBJ-028",
+      "topicId": "T08",
+      "blockNumber": 3,
+      "difficulty": "basico",
+      "questionType": "diferencia",
+      "prompt": "¿Cuál es la diferencia técnica fundamental entre el Canal de Panamá y el Canal de Suez?",
+      "options": [
+        "Panamá utiliza esclusas por gravedad hasta el Lago Gatún para salvar diferencias de elevación; Suez es un corte a nivel del mar sin esclusas.",
+        "Panamá opera a nivel del mar sin esclusas, mientras Suez sube buques mediante esclusas de bombeo.",
+        "Ambos utilizan exactamente tres juegos de esclusas idénticas por diferencia de mareas.",
+        "Suez es más corto que Panamá y atraviesa un lago de agua dulce elevado."
+      ],
+      "correctIndex": 0,
+      "explanation": "Panamá eleva los buques ~26 m hasta el Lago Gatún usando esclusas por vasos comunicantes; Suez (~193 km) une dos mares prácticamente al mismo nivel sin esclusas."
+    },
+    {
+      "id": "OBJ-029",
+      "topicId": "T09",
+      "blockNumber": 4,
+      "difficulty": "basico",
+      "questionType": "completar",
+      "prompt": "El Radio Hidráulico (R) de cualquier sección transversal de canal abierto se determina mediante la relación entre:",
+      "options": [
+        "Perímetro mojado y tirante hidráulico (P / y).",
+        "Espejo de agua y ancho de solera (T / b).",
+        "Área hidráulica y espejo de agua (A / T).",
+        "Área hidráulica y perímetro mojado (A / P)."
+      ],
+      "correctIndex": 3,
+      "explanation": "R = A / P relaciona el área útil de paso con el perímetro sólido que frena el flujo por fricción; A / T es la profundidad hidráulica Dh."
+    },
+    {
+      "id": "OBJ-030",
+      "topicId": "T09",
+      "blockNumber": 4,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "¿Cuál es la diferencia física y matemática entre el perímetro mojado (P) y el espejo de agua (T) en un canal trapezoidal?",
+      "options": [
+        "P siempre es menor que T en todos los canales artificiales.",
+        "P es el ancho superficial libre en contacto con el aire; T es la longitud de pared sólida bajo el agua.",
+        "P es la longitud de fondo y taludes en contacto con el agua (genera fricción); T es el ancho superficial de la lámina en contacto con la atmósfera.",
+        "P se usa en el Número de Froude y T exclusivamente en la ecuación de Chézy."
+      ],
+      "correctIndex": 2,
+      "explanation": "P = b + 2y√(1+z²) recorre la frontera sólida sumergida (fricción y revestimiento); T = b + 2zy mide el ancho libre arriba (usado en Dh = A/T para Froude)."
+    },
+    {
+      "id": "OBJ-031",
+      "topicId": "T09",
+      "blockNumber": 4,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "¿De qué factor principal depende la elección del talud lateral z = H:1V en el diseño de un canal abierto?",
+      "options": [
+        "De la estabilidad geotécnica del suelo o roca de las paredes laterales.",
+        "Exclusivamente del número de Reynolds del flujo.",
+        "Del diámetro de la tubería de purga del desarenador.",
+        "Del valor del factor 1.486 del sistema inglés."
+      ],
+      "correctIndex": 0,
+      "explanation": "Un suelo suelto o arenoso requiere talud tendido (z mayor) para no derrumbarse; en concreto armado o roca sana puede ser vertical (z = 0)."
+    },
+    {
+      "id": "OBJ-032",
+      "topicId": "T09",
+      "blockNumber": 4,
+      "difficulty": "intermedio",
+      "questionType": "completar",
+      "prompt": "En un conducto circular que fluye totalmente lleno a presión con diámetro interior D, el radio hidráulico R vale exactamente:",
+      "options": [
+        "π · D / 4.",
+        "D / 4.",
+        "D / 2.",
+        "D / 8."
+      ],
+      "correctIndex": 1,
+      "explanation": "Como A = πD²/4 y P = πD, al dividir A/P resulta R = D/4 (relación demostrada en pizarra y cuaderno para sifones y tuberías)."
+    },
+    {
+      "id": "OBJ-033",
+      "topicId": "T10",
+      "blockNumber": 5,
+      "difficulty": "basico",
+      "questionType": "diferencia",
+      "prompt": "¿Cuál es la diferencia exacta entre flujo permanente y flujo uniforme en canales abiertos?",
+      "options": [
+        "No existe diferencia: todo flujo permanente es automáticamente uniforme en cualquier canal.",
+        "Permanente significa flujo lento subcrítico y uniforme significa flujo turbulento.",
+        "Permanente implica que las variables no cambian con el tiempo (∂/∂t = 0); uniforme implica que no cambian a lo largo de la distancia (∂/∂x = 0).",
+        "Uniforme depende solo del tiempo y permanente solo del tirante crítico."
+      ],
+      "correctIndex": 2,
+      "explanation": "Una curva de remanso M1 tras una presa con caudal fijo es permanente en el tiempo pero NO uniforme en el espacio (cambia el tirante con x)."
+    },
+    {
+      "id": "OBJ-034",
+      "topicId": "T10",
+      "blockNumber": 5,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "¿Qué distingue al Flujo Gradualmente Variado (FGV) del Flujo Rápidamente Variado (FRV)?",
+      "options": [
+        "FGV ocurre solo en tuberías cerradas y FRV solo en canales rectangulares.",
+        "En FGV el tirante varía suavemente en tramos largos con presión hidrostática y dominio de fricción; en FRV cambia bruscamente en distancia corta con líneas curvas, presión no hidrostática y dominio de inercia/turbulencia.",
+        "En FGV el tirante cambia bruscamente en tramo corto; en FRV cambia suavemente en kilómetros.",
+        "En FRV siempre se conserva la energía específica y se desprecia la fuerza específica."
+      ],
+      "correctIndex": 1,
+      "explanation": "FGV = cambio suave en larga distancia, presión hidrostática, gobierna fricción; FRV = cambio violento en distancia corta (ej. resalto), presión no hidrostática, gobierna turbulencia/momentum."
+    },
+    {
+      "id": "OBJ-035",
+      "topicId": "T10",
+      "blockNumber": 5,
+      "difficulty": "basico",
+      "questionType": "interpretacion",
+      "prompt": "El Número de Froude (Fr = V / √(g·Dh)) permite clasificar el flujo en canales abiertos comparando:",
+      "options": [
+        "Fuerzas de presión frente a tensión superficial.",
+        "Esfuerzo tractivo de fondo frente a cohesión del suelo.",
+        "Fuerzas de inercia frente a fuerzas gravitatorias (velocidad frente a celeridad de onda).",
+        "Fuerzas de inercia frente a fuerzas viscosas."
+      ],
+      "correctIndex": 2,
+      "explanation": "Froude compara inercia/gravedad. Si Fr < 1 es subcrítico (ondas suben aguas arriba); Fr = 1 crítico; Fr > 1 supercrítico (ondas barridas aguas abajo)."
+    },
+    {
+      "id": "OBJ-036",
+      "topicId": "T10",
+      "blockNumber": 5,
+      "difficulty": "intermedio",
+      "questionType": "interpretacion",
+      "prompt": "En un canal de riego donde se calcula Re = 85 000 y Fr = 0.58, ¿cómo se clasifica correctamente el flujo?",
+      "options": [
+        "Flujo laminar y subcrítico controlado desde aguas arriba.",
+        "Flujo laminar y supercrítico, lo cual es físicamente imposible.",
+        "Flujo en transición y crítico.",
+        "Flujo turbulento y subcrítico, combinación completamente normal en canales de ingeniería."
+      ],
+      "correctIndex": 3,
+      "explanation": "Re > 4000 (o > 2000 en canales) indica régimen turbulento y Fr < 1 indica régimen subcrítico; no existe contradicción porque evalúan viscosidad vs. gravedad."
+    },
+    {
+      "id": "OBJ-037",
+      "topicId": "T10",
+      "blockNumber": 5,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "En un canal con régimen supercrítico (Fr > 1), ¿dónde se ubica el control hidráulico y por qué?",
+      "options": [
+        "En el fondo del desarenador por efecto del esfuerzo cortante.",
+        "Siempre en el punto medio del tramo independientemente de las compuertas.",
+        "Aguas abajo, porque las perturbaciones pueden remontar la corriente.",
+        "Aguas arriba, porque la velocidad del agua supera la celeridad de onda superficial y ninguna onda logra viajar hacia atrás."
+      ],
+      "correctIndex": 3,
+      "explanation": "Como V > c, cualquier perturbación es arrastrada hacia aguas abajo; por ello el flujo supercrítico solo está controlado desde aguas arriba."
+    },
+    {
+      "id": "OBJ-038",
+      "topicId": "T11",
+      "blockNumber": 6,
+      "difficulty": "basico",
+      "questionType": "completar",
+      "prompt": "En el Flujo Permanente y Uniforme (FPU) de un canal prismático largo, el 'triple paralelismo' significa que coinciden:",
+      "options": [
+        "El ancho de solera, el espejo de agua y el bordo libre.",
+        "El tirante normal, el tirante crítico y el tirante conjugado.",
+        "La velocidad mínima, la velocidad media y la velocidad máxima.",
+        "La pendiente del fondo (S0), la pendiente de la superficie libre del agua (Sw) y la pendiente de la línea de energía (Sf)."
+      ],
+      "correctIndex": 3,
+      "explanation": "Al ser constantes y y V a lo largo de x, las tres líneas (fondo, superficie libre y línea de energía) mantienen exactamente la misma pendiente: S0 = Sw = Sf."
+    },
+    {
+      "id": "OBJ-039",
+      "topicId": "T11",
+      "blockNumber": 6,
+      "difficulty": "intermedio",
+      "questionType": "interpretacion",
+      "prompt": "Respecto al coeficiente de rugosidad n de Manning, ¿cuál de las siguientes afirmaciones es técnicamente verdadera?",
+      "options": [
+        "Es un coeficiente estrictamente adimensional igual que el Número de Froude.",
+        "Al pasar del Sistema Internacional al Sistema Inglés el valor numérico de n debe multiplicarse por 1.486.",
+        "Solo se aplica a flujo laminar en tuberías lisas.",
+        "No es adimensional (posee unidades s/m^(1/3)); a mayor n, la velocidad media disminuye y el tirante normal aumenta para igual Q y S0."
+      ],
+      "correctIndex": 3,
+      "explanation": "Las unidades reales de n son [T · L^(-1/3)]. En sistema inglés n conserva la misma tabla y el factor 1.486 aparece en el numerador de la ecuación."
+    },
+    {
+      "id": "OBJ-040",
+      "topicId": "T11",
+      "blockNumber": 6,
+      "difficulty": "avanzado",
+      "questionType": "interpretacion",
+      "prompt": "¿Por qué en un conducto circular parcialmente lleno trabajando bajo la ecuación de Manning, el caudal máximo ocurre cerca de y/D = 0.938 y no a tubo totalmente lleno (y/D = 1)?",
+      "options": [
+        "Porque el flujo pasa súbitamente de subcrítico a cavitación.",
+        "Porque al acercarse el nivel a la clave superior, el perímetro mojado crece bruscamente mientras el área casi no aumenta, disminuyendo el radio hidráulico R.",
+        "Porque el coeficiente de rugosidad n se duplica automáticamente al tocar la clave.",
+        "Porque al llenarse totalmente el tubo la gravedad deja de actuar sobre el fluido."
+      ],
+      "correctIndex": 1,
+      "explanation": "Entre y/D ≈ 0.94 y 1.00 se agrega mucho contorno sólido superior (sube mucho P) ganando poquísima área hidráulica A, lo que hace caer R = A/P y reduce Q."
+    },
+    {
+      "id": "OBJ-041",
+      "topicId": "T12",
+      "blockNumber": 6,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "Un canal tiene solera excavada en roca rugosa y muros laterales revestidos en concreto frotachado. Para obtener la rugosidad equivalente por Horton–Einstein se asume que:",
+      "options": [
+        "El canal trabaja exclusivamente con radio hidráulico igual a y/2.",
+        "Las líneas divisorias verticales ejercen la mitad de la fricción total.",
+        "Cada subsección conduce exactamente el mismo caudal parcial.",
+        "Todas las subsecciones tienen la misma velocidad media igual a la velocidad media total del canal."
+      ],
+      "correctIndex": 3,
+      "explanation": "Horton-Einstein plantea V_1 = V_2 = ... = V_total con igual pendiente, obteniendo n_eq = (Σ P_i · n_i^(3/2) / P)^(2/3). Lotter asume Q = ΣQ_i."
+    },
+    {
+      "id": "OBJ-042",
+      "topicId": "T12",
+      "blockNumber": 6,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "Al calcular el caudal de un río desbordado hacia sus llanuras de inundación (sección compuesta), ¿cómo se tratan las líneas verticales ficticias que separan el cauce principal de las planicies?",
+      "options": [
+        "Se suman íntegramente al perímetro mojado de cada subsección.",
+        "Se reemplazan por collarines de concreto.",
+        "Se multiplican por el talud z = 1.5 antes de aplicar Manning.",
+        "No se incluyen en el perímetro mojado porque son interfaces agua-agua sin fricción de pared sólida."
+      ],
+      "correctIndex": 3,
+      "explanation": "En secciones compuestas se subdivide verticalmente para evitar caída falsa de R, pero los planos ficticios verticales no aportan contorno sólido ni entran en P."
+    },
+    {
+      "id": "OBJ-043",
+      "topicId": "T13",
+      "blockNumber": 7,
+      "difficulty": "basico",
+      "questionType": "diferencia",
+      "prompt": "¿Qué diferencia operativa existe entre un limnímetro y un limnígrafo en una estación de aforo?",
+      "options": [
+        "El limnímetro mide velocidad puntual y el limnígrafo mide turbidez.",
+        "El limnímetro es una mira graduada para lecturas manuales discretas; el limnígrafo registra de forma continua las variaciones de nivel en el tiempo.",
+        "El limnígrafo solo funciona en canales rectangulares secos.",
+        "Ambos miden directamente el esfuerzo tractivo de Lane sin usar curva de gasto."
+      ],
+      "correctIndex": 1,
+      "explanation": "La estación limnimétrica requiere observador para lecturas periódicas en mira; la limnigráfica grafica o registra continuamente niveles, clave ante avenidas rápidas."
+    },
+    {
+      "id": "OBJ-044",
+      "topicId": "T13",
+      "blockNumber": 7,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "En un aforo con correntómetro (molinete hidráulico) sobre un río cuya vertical tiene tirante h = 1.40 m (>= 0.60 m), la velocidad media de esa vertical se obtiene:",
+      "options": [
+        "Multiplicando la velocidad en el fondo por el coeficiente 1.486.",
+        "Tomando la velocidad superficial con un flotador sin corregir.",
+        "Promediando las velocidades medidas a 0.20 h y 0.80 h desde la superficie libre.",
+        "Midiendo únicamente a 0.60 h desde la superficie."
+      ],
+      "correctIndex": 2,
+      "explanation": "Regla hidrométrica estándar (Semana 15): si h < 0.6 m se mide en un punto (0.6h); si h >= 0.6 m se mide a dos puntos (0.2h y 0.8h) y se promedian."
+    },
+    {
+      "id": "OBJ-045",
+      "topicId": "T13",
+      "blockNumber": 7,
+      "difficulty": "intermedio",
+      "questionType": "interpretacion",
+      "prompt": "En el diagrama de isovelas (curvas de igual velocidad) de la sección transversal de un canal recto, ¿dónde se ubica normalmente la velocidad máxima?",
+      "options": [
+        "En la zona central, ligeramente por debajo de la superficie libre debido a la fricción del aire y corrientes secundarias.",
+        "En las esquinas inferiores donde se unen los taludes y la plantilla.",
+        "Es idéntica en toda la sección transversal sin variación vertical.",
+        "Exactamente pegada a la solera del fondo donde el tirante es mayor."
+      ],
+      "correctIndex": 0,
+      "explanation": "La resistencia de fondo/taludes frena los bordes y la fricción superficial/corrientes secundarias bajan ligeramente el núcleo máximo justo debajo del espejo de agua."
+    },
+    {
+      "id": "OBJ-046",
+      "topicId": "T14",
+      "blockNumber": 7,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "Un proyectista debe aforar un canal agrícola que transporta agua con abundantes sedimentos en suspensión y cuenta con muy poca pendiente disponible. ¿Qué estructura conviene elegir?",
+      "options": [
+        "Una canaleta Parshall, porque su garganta estrecha deja pasar sedimentos (autolimpiante) y genera mínima pérdida de carga.",
+        "Un sifón invertido de concreto sin desarenador.",
+        "Un vertedero triangular Thomson de 45°.",
+        "Un vertedero rectangular de cresta delgada sin contracciones."
+      ],
+      "correctIndex": 0,
+      "explanation": "Frente a los vertederos (que represan agua, pierden mucha carga y acumulan arena aguas arriba), la canaleta Parshall tiene mínima pérdida de carga y es autolimpiante."
+    },
+    {
+      "id": "OBJ-047",
+      "topicId": "T14",
+      "blockNumber": 7,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "¿Qué distingue la operación de una canaleta Parshall con descarga libre frente a una con descarga ahogada (sumergida)?",
+      "options": [
+        "La descarga libre exige medir únicamente el nivel Hb en la salida.",
+        "En descarga ahogada la canaleta deja de tener garganta convergente.",
+        "En descarga libre basta una sola lectura de nivel aguas arriba (Ha); en descarga ahogada el nivel aguas abajo influye y se requieren dos lecturas (Ha y Hb).",
+        "En descarga libre el flujo es laminar y en descarga ahogada es siempre supercrítico."
+      ],
+      "correctIndex": 2,
+      "explanation": "Cuando la relación de sumergencia Hb/Ha supera el umbral límite (~0.60–0.70 según tamaño), la ola aguas abajo ahoga la sección crítica y obliga a medir ambos niveles."
+    },
+    {
+      "id": "OBJ-048",
+      "topicId": "T14",
+      "blockNumber": 7,
+      "difficulty": "intermedio",
+      "questionType": "clasificacion",
+      "prompt": "Según los materiales de Semana 15 sobre compuertas hidráulicas, ¿qué función cumple una compuerta automática AVIS frente a una AMIS?",
+      "options": [
+        "AVIS es una compuerta plana manual y AMIS una válvula de mariposa.",
+        "Ambas sirven únicamente para cerrar líneas de impulsión con bombas.",
+        "AVIS mantiene constante el nivel de agua aguas abajo y AMIS mantiene constante el nivel aguas arriba.",
+        "AMIS controla el nivel aguas abajo y AVIS el nivel de sedimentos."
+      ],
+      "correctIndex": 2,
+      "explanation": "En regulación automática de canales (diapositivas Semana 15): AMIS (Amont) controla el nivel aguas arriba y AVIS (Aval) controla el nivel aguas abajo."
+    },
+    {
+      "id": "OBJ-049",
+      "topicId": "T15",
+      "blockNumber": 8,
+      "difficulty": "basico",
+      "questionType": "definicion",
+      "prompt": "Dos tirantes distintos (uno mayor que yc y otro menor que yc) que transportan el mismo caudal con exactamente la misma Energía Específica se denominan:",
+      "options": [
+        "Tirantes conjugados o secuentes.",
+        "Tirantes críticos conjugados.",
+        "Tirantes alternos.",
+        "Tirantes normales equivalentes."
+      ],
+      "correctIndex": 2,
+      "explanation": "Tirantes alternos son las dos raíces positivas de la curva E–y para un mismo Q e igual Energía Específica (ocurren en transiciones suaves sin pérdida apreciable)."
+    },
+    {
+      "id": "OBJ-050",
+      "topicId": "T15",
+      "blockNumber": 8,
+      "difficulty": "intermedio",
+      "questionType": "interpretacion",
+      "prompt": "En un canal rectangular que conduce caudal constante en régimen subcrítico, si se instala un pequeño escalón ascendente suave en el fondo sin pérdidas apreciables, ¿qué ocurre con el tirante sobre el escalón?",
+      "options": [
+        "El tirante disminuye acercándose al tirante crítico porque la energía específica disponible se reduce (E2 = E1 − Δz) en la rama subcrítica.",
+        "El tirante aumenta porque el fondo empuja la superficie hacia arriba.",
+        "Se forma obligatoriamente un resalto hidráulico encima del escalón.",
+        "El tirante permanece exactamente invariable porque el caudal no cambió."
+      ],
+      "correctIndex": 0,
+      "explanation": "En la rama subcrítica de la curva E–y, reducir E hace descender el tirante y hacia yc (efecto contrario a la intuición común)."
+    },
+    {
+      "id": "OBJ-051",
+      "topicId": "T15",
+      "blockNumber": 8,
+      "difficulty": "intermedio",
+      "questionType": "interpretacion",
+      "prompt": "¿Qué variable(s) hidráulica(s) determinan el valor del tirante crítico (yc) en un canal prismático dado?",
+      "options": [
+        "El caudal circulante Q y la geometría de la sección transversal; NO depende de la rugosidad n ni de la pendiente S0.",
+        "La viscosidad cinemática del agua y el diámetro de enrocado a la salida.",
+        "El borde libre y la altura del muro de contención lateral.",
+        "Exclusivamente el coeficiente de rugosidad n de Manning y la pendiente longitudinal S0."
+      ],
+      "correctIndex": 0,
+      "explanation": "La ecuación crítica Q²T / (gA³) = 1 (Fr = 1) depende únicamente de Q, g y de la geometría (b, z); es completamente independiente de n y S0."
+    },
+    {
+      "id": "OBJ-052",
+      "topicId": "T15",
+      "blockNumber": 8,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "En el análisis de flujo unidimensional, ¿qué corrigen respectivamente el coeficiente α de Coriolis y el coeficiente β de Boussinesq?",
+      "options": [
+        "Ambos sirven para dimensionar el diámetro de collarines en alcantarillas.",
+        "β siempre es mayor que α y ambos valen cero en canales trapezoidales.",
+        "α corrige la pérdida por fricción en tuberías y β la evaporación superficial.",
+        "α corrige la energía cinética (V²/2g) y β corrige la cantidad de movimiento (Q²/(gA)); en canales prismáticos regulares se asumen ambos iguales a 1.00."
+      ],
+      "correctIndex": 3,
+      "explanation": "Como el perfil real de velocidades no es perfectamente plano, α (Coriolis) ajusta la energía cinética y β (Boussinesq) ajusta el momentum; siempre α > β >= 1 (1.00 en canales regulares)."
+    },
+    {
+      "id": "OBJ-053",
+      "topicId": "T15",
+      "blockNumber": 8,
+      "difficulty": "basico",
+      "questionType": "completar",
+      "prompt": "Para una Energía Específica fija en la sección de control, el régimen crítico (Fr = 1) corresponde a la condición de:",
+      "options": [
+        "Máxima descarga o caudal posible.",
+        "Mínimo caudal descargado y máxima pérdida por fricción.",
+        "Presión manométrica negativa debajo de la solera.",
+        "Velocidad igual a cero en el fondo del canal."
+      ],
+      "correctIndex": 0,
+      "explanation": "En el diagrama Q–y a energía específica E constante, el tirante crítico produce el máximo caudal posible; a caudal constante produce la energía específica mínima."
+    },
+    {
+      "id": "OBJ-054",
+      "topicId": "T16",
+      "blockNumber": 9,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "¿Qué error grave se comete al aplicar la ecuación de Bélanger directamente en un canal trapezoidal?",
+      "options": [
+        "Bélanger fue deducida exclusivamente para sección rectangular; en trapecio o triángulo debe igualarse directamente la Fuerza Específica M1 = M2.",
+        "Bélanger solo calcula la pérdida por fricción en sifones invertidos.",
+        "En canales trapezoidales se conserva la energía específica pero no el caudal.",
+        "Bélanger supone flujo laminar y el canal trapezoidal es turbulento."
+      ],
+      "correctIndex": 0,
+      "explanation": "La relación cerrada y2/y1 = 0.5(√(1+8Fr1²)−1) solo es válida en canal rectangular; en trapecio debe incluirse A·ȳ = by²/2 + zy³/3 dentro de M1 = M2."
+    },
+    {
+      "id": "OBJ-055",
+      "topicId": "T16",
+      "blockNumber": 9,
+      "difficulty": "intermedio",
+      "questionType": "clasificacion",
+      "prompt": "Según la clasificación del USBR por Número de Froude incidente (Fr1), ¿qué rango genera un resalto estable o firme (45–70 % de disipación) ideal para diseñar cuencos amortiguadores?",
+      "options": [
+        "Fr1 entre 1.0 y 1.7 (resalto ondular).",
+        "Fr1 menor a 0.5 (flujo subcrítico lento).",
+        "Fr1 entre 4.5 y 9.0 (resalto estable o firme).",
+        "Fr1 entre 2.5 y 4.5 (resalto oscilante)."
+      ],
+      "correctIndex": 2,
+      "explanation": "Entre 2.5 y 4.5 es oscilante (produce olas difíciles de controlar); entre 4.5 y 9.0 el resalto es bien definido, estable y muy eficiente para disipar energía en pozas."
+    },
+    {
+      "id": "OBJ-056",
+      "topicId": "T16",
+      "blockNumber": 9,
+      "difficulty": "avanzado",
+      "questionType": "interpretacion",
+      "prompt": "En una poza amortiguadora, si el tirante aguas abajo del canal receptor (Yt) resulta MENOR que el tirante conjugado requerido (y2), ¿qué ocurre?",
+      "options": [
+        "El flujo pasa instantáneamente a régimen laminar sin turbulencia.",
+        "El resalto permanece estable justo al pie de la estructura.",
+        "El resalto se vuelve ahogado aumentando su eficiencia disipadora.",
+        "Ocurre un resalto barrido hacia aguas abajo fuera de la poza revestida, generando grave riesgo de socavación del cauce."
+      ],
+      "correctIndex": 3,
+      "explanation": "Cuando falta tirante de respaldo aguas abajo (Yt < y2), la fuerza hidrostática receptora no logra retener el salto en la poza y lo barre sobre el canal natural."
+    },
+    {
+      "id": "OBJ-057",
+      "topicId": "T16",
+      "blockNumber": 9,
+      "difficulty": "basico",
+      "questionType": "completar",
+      "prompt": "Durante el desarrollo de un resalto hidráulico clásico, la magnitud hidráulica que se conserva aproximadamente entre antes y después del salto es ________, mientras que ________ disminuye.",
+      "options": [
+        "la velocidad media / el tirante conjugado",
+        "la energía específica / la fuerza específica",
+        "el número de Froude / el caudal",
+        "la fuerza específica (momentum) / la energía específica"
+      ],
+      "correctIndex": 3,
+      "explanation": "En el resalto se conserva el momentum (M1 = M2) porque la distancia es muy corta, mientras la turbulencia intensa disipa energía específica (ΔE = E1 − E2 > 0)."
+    },
+    {
+      "id": "OBJ-058",
+      "topicId": "T17",
+      "blockNumber": 10,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "Al modelar un perfil de remanso subcrítico M1 aguas arriba de una presa derivadora, ¿en qué sentido debe avanzar el cálculo hidráulico?",
+      "options": [
+        "Únicamente desde el centro del tramo hacia ambos extremos.",
+        "Desde el inicio del canal (aguas arriba) hacia la presa.",
+        "Indistintamente en cualquier dirección porque es flujo uniforme.",
+        "Desde la presa (sección de control aguas abajo) hacia aguas arriba."
+      ],
+      "correctIndex": 3,
+      "explanation": "En régimen subcrítico (Fr < 1), el control está aguas abajo (en la presa) y la integración progresa hacia aguas arriba."
+    },
+    {
+      "id": "OBJ-059",
+      "topicId": "T17",
+      "blockNumber": 10,
+      "difficulty": "intermedio",
+      "questionType": "clasificacion",
+      "prompt": "¿Qué condición entre el tirante normal (yn) y el tirante crítico (yc) define a una pendiente Suave (familia M) en FGV?",
+      "options": [
+        "yn = yc (pendiente crítica C).",
+        "yn < yc (el flujo uniforme sería supercrítico).",
+        "yn > yc (el flujo uniforme sería subcrítico).",
+        "No existe tirante normal finito (pendiente horizontal H)."
+      ],
+      "correctIndex": 2,
+      "explanation": "Cuando la pendiente del fondo S0 es menor que la crítica Sc, el flujo uniforme es lento y profundo (yn > yc), generando las curvas M1, M2 y M3."
+    },
+    {
+      "id": "OBJ-060",
+      "topicId": "T17",
+      "blockNumber": 10,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "Un canal de pendiente suave (yn > yc) descarga libremente en una caída vertical. Justo aguas arriba del borde de la caída se forma un perfil de abatimiento:",
+      "options": [
+        "A3 (pendiente adversa supercrítica).",
+        "M1 (tirante sube asintóticamente desde yn).",
+        "M2 (tirante desciende suavemente desde yn hacia yc en el borde).",
+        "S1 (remanso supercrítico antes de una presa)."
+      ],
+      "correctIndex": 2,
+      "explanation": "En pendiente suave M, entre yn y yc (Zona 2) la profundidad decrece acelerándose hacia el control crítico en la caída: perfil M2."
+    },
+    {
+      "id": "OBJ-061",
+      "topicId": "T17",
+      "blockNumber": 10,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "¿Cuál es la diferencia práctica entre el Método del Paso Directo y el Método del Paso Estándar en FGV?",
+      "options": [
+        "Paso Directo solo sirve para canales prismáticos (fija Δy y despeja distancia Δx sin iterar); Paso Estándar sirve para ríos o secciones irregulares (fija Δx e itera el tirante por energía).",
+        "No existe diferencia: ambos suponen pendiente S0 = 0.",
+        "Paso Directo requiere iteración matricial obligatoria y Paso Estándar no itera nunca.",
+        "Paso Directo se usa exclusivamente en FRV y Paso Estándar en tuberías."
+      ],
+      "correctIndex": 0,
+      "explanation": "En canales prismáticos la geometría solo depende de y y Paso Directo despeja Δx = ΔE/(S0−Sf_prom); en ríos naturales la sección cambia con cada progresiva x, exigiendo Paso Estándar."
+    },
+    {
+      "id": "OBJ-062",
+      "topicId": "T17",
+      "blockNumber": 10,
+      "difficulty": "avanzado",
+      "questionType": "interpretacion",
+      "prompt": "En la ecuación dinámica del FGV (dy/dx = (S0 − Sf)/(1 − Fr²)), ¿qué ocurre cuando un perfil intenta cruzar el tirante crítico (Fr → 1)?",
+      "options": [
+        "El denominador tiende a cero haciendo dy/dx muy grande (pendiente vertical en caída o salto brusco mediante resalto).",
+        "La fricción Sf se vuelve negativa automáticamente.",
+        "El canal se comporta como tubería a presión.",
+        "El perfil cruza horizontalmente con pendiente nula."
+      ],
+      "correctIndex": 0,
+      "explanation": "Cuando Fr → 1, 1 − Fr² → 0: físicamente las curvas no cruzan suavemente yc, sino que caen verticalmente (curva de abatimiento) o saltan por resalto hidráulico."
+    },
+    {
+      "id": "OBJ-063",
+      "topicId": "T18",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "definicion",
+      "prompt": "¿Cuál es la ventaja hidráulica de construir una transición alabeada (criterio de Hinds) frente a una transición recta entre un canal trapezoidal y un acueducto?",
+      "options": [
+        "Reduce las pérdidas locales de carga y minimiza la separación de flujo y formación de remolinos mediante cambio gradual de contorno.",
+        "Reemplaza la necesidad de desarenador en la bocatoma.",
+        "Permite trabajar a presión negativa sin cavitación.",
+        "Elimina completamente el peso del agua sobre la losa."
+      ],
+      "correctIndex": 0,
+      "explanation": "Las transiciones alabeadas suavizan el cambio geométrico reduciendo el coeficiente de pérdida local K (0.10–0.20 vs. 0.30–0.50 en rectas) y evitando zonas muertas."
+    },
+    {
+      "id": "OBJ-064",
+      "topicId": "T18",
+      "blockNumber": 11,
+      "difficulty": "avanzado",
+      "questionType": "aplicacion",
+      "prompt": "En la entrada a una rápida hidráulica (transición hacia régimen supercrítico), ¿por qué debe limitarse el ángulo de convergencia o deflexión?",
+      "options": [
+        "Para garantizar que el resalto ocurra antes de entrar a la rápida.",
+        "Para eliminar el borde libre del canal de llegada.",
+        "Para evitar la generación de ondas cruzadas estacionarias que superen la altura de los muros laterales.",
+        "Para transformar el flujo supercrítico en flujo laminar."
+      ],
+      "correctIndex": 2,
+      "explanation": "En flujos supercríticos, cambios angulares bruscos generan trenes de ondas oblicuas estacionarias que se cruzan y elevan la lámina de agua sobre los muros."
+    },
+    {
+      "id": "OBJ-065",
+      "topicId": "T18",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "normativa",
+      "prompt": "Según la clasificación hidráulica del Manual ANA (Sec. 4.0), ¿qué regímenes de alcantarillas están prohibidos al diseñar cruces bajo caminos?",
+      "options": [
+        "Los Tipos I y II que funcionan a sección llena.",
+        "Los Tipos V y VI porque implican flujo supercrítico dentro de la alcantarilla o entrada.",
+        "Todos los conductos circulares menores de 6 metros de luz.",
+        "El Tipo IV subcrítico parcialmente lleno."
+      ],
+      "correctIndex": 1,
+      "explanation": "El Manual ANA clasifica los tipos I–VI y prohíbe expresamente diseñar alcantarillas en régimen supercrítico (Tipos V–VI) por riesgo severo de erosión a la salida."
+    },
+    {
+      "id": "OBJ-066",
+      "topicId": "T18",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "¿Para qué se colocan collarines transversales alrededor de una alcantarilla enterrada en suelos finos limo-arenosos?",
+      "options": [
+        "Para alargar el recorrido de percolación externa y evitar la falla del terraplén por tubificación.",
+        "Para reducir la rugosidad n de Manning del concreto.",
+        "Para aumentar la velocidad interior por encima de 3 m/s.",
+        "Para ventilar el vacío debajo de la lámina vertiente."
+      ],
+      "correctIndex": 0,
+      "explanation": "Los collarines (e = 0.15 m según ANA) interceptan el flujo de agua que intenta filtrarse pegado al extradós del tubo, evitando arrastre de finos y tubificación."
+    },
+    {
+      "id": "OBJ-067",
+      "topicId": "T18",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "normativa",
+      "prompt": "Según el Manual de Hidrología, Hidráulica y Drenaje del MTC (Sec. 4.1.1.3), ¿cuál es el borde libre mínimo obligatorio en alcantarillas de carreteras?",
+      "options": [
+        "Cero, porque deben operar siempre al 100 % de tubo lleno a presión.",
+        "Solo se exige borde libre en puentes mayores de 20 m.",
+        "Exactamente 0.05 m en cualquier diámetro.",
+        "Al menos el 25 % de la altura, diámetro o flecha total del ducto."
+      ],
+      "correctIndex": 3,
+      "explanation": "El MTC exige un borde libre >= 25 % (y <= 0.75 H) para evitar presurización imprevista y permitir paso de aire atrapado, ramas y palizada."
+    },
+    {
+      "id": "OBJ-068",
+      "topicId": "T18",
+      "blockNumber": 11,
+      "difficulty": "avanzado",
+      "questionType": "diferencia",
+      "prompt": "En una alcantarilla vial bajo el criterio MTC, ¿qué diferencia hidráulica existe entre 'control a la entrada' y 'control a la salida'?",
+      "options": [
+        "En control a la salida solo importa la forma de las alas de ingreso.",
+        "Control a la salida solo ocurre cuando se usan collarines en selva alta.",
+        "En control a la entrada siempre va llena a presión y en control a la salida siempre va vacía.",
+        "En control a la entrada la capacidad depende solo de la geometría de boca y carga aguas arriba (tubo corto o empinado); en control a la salida influyen longitud, rugosidad, pendiente y nivel de cola."
+      ],
+      "correctIndex": 3,
+      "explanation": "Si controla la entrada el tubo no limita el gasto sino su boca/umbral; si controla la salida, el tirante aguas abajo y las pérdidas a lo largo del barril gobiernan H."
+    },
+    {
+      "id": "OBJ-069",
+      "topicId": "T18",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "Según el Manual MTC para alcantarillas en carreteras, ¿qué evalúa la fórmula de Laushey (d50 = V²/(2g·1.3²)) y cuándo se usa un badén?",
+      "options": [
+        "Laushey determina el diámetro medio de piedra del enrocado contra socavación a la salida; el badén se proyecta cuando la rasante vial coincide con el fondo del cauce con flujos esporádicos.",
+        "Laushey estima la dotación de edificios IS.010; el badén es un sifón elevado.",
+        "Laushey calcula el tirante normal en tierra; el badén sustituye al desarenador en bocatomas.",
+        "Laushey mide el coeficiente de cavitación en válvulas; el badén es una compuerta radial."
+      ],
+      "correctIndex": 0,
+      "explanation": "La salida de alcantarillas suele acelerar el flujo respecto al cauce natural, exigiendo enrocado dimensionado por Laushey; los badenes resuelven cruces al nivel del cauce."
+    },
+    {
+      "id": "OBJ-070",
+      "topicId": "T19",
+      "blockNumber": 11,
+      "difficulty": "basico",
+      "questionType": "diferencia",
+      "prompt": "Un canal principal debe cruzar una quebrada ancha y profunda con el nivel del agua por encima del fondo de la quebrada. ¿Cuándo conviene elegir un sifón invertido frente a un puente-canal (acueducto)?",
+      "options": [
+        "Siempre que no exista ningún desnivel topográfico entre entrada y salida.",
+        "Cuando la rasante del camino pasa por encima de la clave del canal con cobertura mínima.",
+        "Cuando la quebrada es ancha y profunda, de modo que sostener un puente-canal con pilares altos resultaría antieconómico frente a enterrar un conducto a presión por debajo.",
+        "Cuando se busca transportar agua a superficie libre con máxima evaporación."
+      ],
+      "correctIndex": 2,
+      "explanation": "En depresiones anchas o hondas, las pilas de un acueducto se encarecen y corren riesgo ante crecidas/huaycos; el sifón invertido sigue el perfil enterrado a presión."
+    },
+    {
+      "id": "OBJ-071",
+      "topicId": "T19",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "En el diseño constructivo de un sifón invertido (como el visto en cuaderno y pizarra), ¿dónde se ubican obligatoriamente la válvula de purga y los dados de anclaje?",
+      "options": [
+        "La válvula de purga en la cresta más alta y las válvulas de aire en el fondo.",
+        "La válvula de purga en el punto más bajo para evacuar sedimentos/lodos y los dados de anclaje en los codos o quiebres de dirección.",
+        "No requiere válvulas ni dados si la velocidad supera 2.5 m/s.",
+        "La válvula de purga en la entrada del desarenador y los dados solo en el espejo de agua."
+      ],
+      "correctIndex": 1,
+      "explanation": "Los lodos sedimentan en la parte más baja del sifón (donde va la válvula de purga/desagüe); los quiebres/codos soportan empujes que absorben los dados de anclaje."
+    },
+    {
+      "id": "OBJ-072",
+      "topicId": "T19",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "completar",
+      "prompt": "Para que un sifón invertido funcione correctamente por gravedad sin desbordarse en la cámara de entrada, el desnivel topográfico disponible (ΔZ = Z_ent − Z_sal) debe ser:",
+      "options": [
+        "Igual únicamente a la pérdida de salida sin considerar codos ni fricción.",
+        "Menor que las pérdidas por fricción para evitar flujo supercrítico.",
+        "Exactamente igual a cero para cumplir la ley de vasos comunicantes.",
+        "Estrictamente mayor que la suma de todas las pérdidas de carga (rejilla, entrada, codos, fricción y salida)."
+      ],
+      "correctIndex": 3,
+      "explanation": "Como el flujo es impulsado solo por gravedad, ΔZ debe vencer hs + he + h_rej + h_codos + hf (verificado en pizarra: ΔZ = 1.10 m > HT = 0.84 m)."
+    },
+    {
+      "id": "OBJ-073",
+      "topicId": "T19",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "¿Por qué se exige un sello hidráulico (ahogamiento mínimo de la clave del tubo) a la entrada de un sifón invertido y una velocidad entre 1.5 y 3.0 m/s?",
+      "options": [
+        "Para hacer trabajar el sifón como flujo a superficie libre.",
+        "El sello aumenta la cavitación y la velocidad de 1.5 m/s garantiza flujo laminar.",
+        "Ambos parámetros sirven exclusivamente para calcular el método de Hardy-Cross.",
+        "El sello impide entrada de aire por vórtices manteniendo el cebado lleno; la velocidad recomendada evita sedimentación de fondo (azolve) y erosión del conducto."
+      ],
+      "correctIndex": 3,
+      "explanation": "Sin ahogamiento suficiente los remolinos en la cámara succionan aire perdiendo capacidad; velocidades < 1.5 m/s acumulan sedimentos en el fondo inaccesible."
+    },
+    {
+      "id": "OBJ-074",
+      "topicId": "T20",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "¿Cuál es el criterio hidráulico y topográfico para elegir entre una caída vertical (o en gradas) y una rápida hidráulica?",
+      "options": [
+        "Caída vertical solo para caudales enormes y rápida únicamente para caudales menores de 5 L/s.",
+        "Caída vertical o gradas para salvar desniveles bruscos concentrados en poca distancia; rápida hidráulica cuando el desnivel grande se distribuye a lo largo de una ladera extensa.",
+        "La caída vertical no disipa energía y la rápida no requiere poza amortiguadora.",
+        "Las rápidas trabajan a tubo lleno a presión y las caídas como sifones."
+      ],
+      "correctIndex": 1,
+      "explanation": "Concentrar un salto corto conviene como caída (o gradas de <=0.80 m c/u); descender una ladera larga resulta más económico con una rápida supercrítica."
+    },
+    {
+      "id": "OBJ-075",
+      "topicId": "T20",
+      "blockNumber": 11,
+      "difficulty": "avanzado",
+      "questionType": "aplicacion",
+      "prompt": "¿Qué problema ocurre si se construye una caída vertical sin tubo de ventilación debajo de la lámina vertiente?",
+      "options": [
+        "El agua pasa inmediatamente a régimen subcrítico antes del borde.",
+        "El desnivel disponible ΔZ se duplica automáticamente.",
+        "Se forma vacío parcial debajo del chorro, la napa se pega al muro, oscila violentamente generando cavitación/vibraciones y alterando las fórmulas de Rand.",
+        "Aumenta el albedo del concreto evitando el desgaste mecánico."
+      ],
+      "correctIndex": 2,
+      "explanation": "La caída libre arrastra continuamente aire de la cámara posterior al chorro; sin reposición por tuberías de aireación o contracciones laterales aparece subpresión y vibración."
+    },
+    {
+      "id": "OBJ-076",
+      "topicId": "T20",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "En el diseño de la poza amortiguadora de una caída vertical mediante el método de Rand, ¿por qué se profundiza el colchón en un valor 'a' verificando yn + a >= 1.15 y2?",
+      "options": [
+        "Para transformar el flujo de entrada en tubería a presión.",
+        "Para impedir que la velocidad baje de 6.0 m/s a la salida.",
+        "Para reducir la longitud total del canal principal aguas arriba.",
+        "Para asegurar un margen mínimo de sumergencia que garantice que el resalto hidráulico se forme dentro de la poza y no sea barrido aguas abajo."
+      ],
+      "correctIndex": 3,
+      "explanation": "La profundización (o umbral terminal) incrementa el tirante de respaldo y_disp = yn + a hasta superar en 15 % al conjugado y2, reteniendo el resalto dentro del cuenco."
+    },
+    {
+      "id": "OBJ-077",
+      "topicId": "T20",
+      "blockNumber": 11,
+      "difficulty": "avanzado",
+      "questionType": "normativa",
+      "prompt": "Al diseñar una rápida hidráulica según el Manual ANA, ¿por qué se emplea n = 0.010 para calcular el perfil de velocidades/energía y n = 0.014 para definir la altura de muros?",
+      "options": [
+        "Porque n = 0.010 corresponde a tierra suelta y n = 0.014 a acero corrugado.",
+        "Es un criterio doblemente conservador: n = 0.010 maximiza la velocidad y energía al pie (dimensiona poza/trayectoria), mientras n = 0.014 maximiza el tirante (muros seguros contra desborde).",
+        "Porque el concreto cambia de espesor a mitad de la rápida.",
+        "Para aplicar la fórmula de Hazen-Williams en el tramo inclinado."
+      ],
+      "correctIndex": 1,
+      "explanation": "Si el concreto queda más liso de lo previsto (n=0.010) habrá mayor energía destructiva en la poza; si queda más rugoso (n=0.014) subirá más el nivel de agua."
+    },
+    {
+      "id": "OBJ-078",
+      "topicId": "T20",
+      "blockNumber": 11,
+      "difficulty": "avanzado",
+      "questionType": "interpretacion",
+      "prompt": "¿Qué evalúa el Número de Vedernikov (Ve) en una rápida hidráulica y qué riesgo señala si Ve > 1?",
+      "options": [
+        "Evalúa la estabilidad del flujo uniforme supercrítico: si Ve > 1 se forman trenes de ondas rodantes (roll waves) inestables que duplican el tirante instantáneo, exigiendo mayor borde libre.",
+        "Determina el diámetro de los lloradores contra subpresión.",
+        "Calcula el caudal sólido en selva alta.",
+        "Mide la relación entre fuerza de arrastre y cohesión en canales de arena."
+      ],
+      "correctIndex": 0,
+      "explanation": "En canales empinados y muy rápidos, Ve > 1 indica flujo inestable pulsante con ondas rodantes capaces de rebalsar los muros laterales si no se amplía el borde libre."
+    },
+    {
+      "id": "OBJ-079",
+      "topicId": "T20",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "clasificacion",
+      "prompt": "¿Por qué en el diseño de una poza amortiguadora de gran presa con Fr1 > 4.5 y velocidad de llegada V1 > 15 m/s se elige USBR Tipo II en lugar de USBR Tipo III?",
+      "options": [
+        "Porque el Tipo II es exclusivo para flujos subcríticos con Fr < 1.",
+        "Porque a velocidades mayores de 15 m/s los dados amortiguadores intermedios del Tipo III sufrirían cavitación severa; el Tipo II los suprime usando solo dientes de caída y umbral terminal dentado.",
+        "Porque el Tipo III solo funciona en alcantarillas circulares con control a la salida.",
+        "Porque el Tipo II carece totalmente de resalto hidráulico."
+      ],
+      "correctIndex": 1,
+      "explanation": "Los dados amortiguadores (baffle piers) del Tipo III acortan muy bien la poza, pero por encima de ~15 m/s generan zonas de baja presión y cavitación; allí rige el Tipo II."
+    },
+    {
+      "id": "OBJ-080",
+      "topicId": "T20",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "¿Qué función estructural e hidráulica cumplen los drenes o lloradores con filtro de grava colocados bajo la losa de un cuenco amortiguador?",
+      "options": [
+        "Inyectan agua a presión para acelerar el flujo dentro del cuenco.",
+        "Sirven para medir el tirante crítico en laboratorio.",
+        "Alivian la subpresión hidrostática del agua subterránea/filtración bajo la losa, evitando su levantamiento o fractura.",
+        "Retienen arenas gruesas antes de ingresar a la rápida."
+      ],
+      "correctIndex": 2,
+      "explanation": "La diferencia de nivel aguas arriba y la excavación del colchón generan subpresión ascendente bajo la losa; los lloradores drenan ese empuje con seguridad."
+    },
+    {
+      "id": "OBJ-081",
+      "topicId": "T21",
+      "blockNumber": 12,
+      "difficulty": "basico",
+      "questionType": "definicion",
+      "prompt": "La sección de Máxima Eficiencia Hidráulica (MEH) se define como aquella geometría que, para un área mojada A, pendiente S0 y rugosidad n fijas:",
+      "options": [
+        "Minimiza el tirante normal y reduciendo la velocidad a menos de 0.25 m/s.",
+        "Maximiza el espejo de agua T para aumentar la infiltración.",
+        "Minimiza el perímetro mojado P para conducir el máximo caudal posible.",
+        "Elimina la necesidad de usar el coeficiente n de Manning."
+      ],
+      "correctIndex": 2,
+      "explanation": "Al minimizar P para una misma A, se maximiza R = A/P y por Manning se maximiza V y Q, ahorrando además excavación húmeda y revestimiento de concreto."
+    },
+    {
+      "id": "OBJ-082",
+      "topicId": "T21",
+      "blockNumber": 12,
+      "difficulty": "basico",
+      "questionType": "completar",
+      "prompt": "Para cualquier canal rectangular o trapezoidal diseñado bajo el criterio de Máxima Eficiencia Hidráulica (MEH), se cumple siempre que su radio hidráulico R vale:",
+      "options": [
+        "2 · y.",
+        "b / 2 independientemente del talud z.",
+        "y / 2.",
+        "y / 4."
+      ],
+      "correctIndex": 2,
+      "explanation": "Todo polígono MEH circunscribe un semicírculo de radio y tangente al fondo y taludes, lo que demuestra geométricamente que R_MEH = y / 2."
+    },
+    {
+      "id": "OBJ-083",
+      "topicId": "T21",
+      "blockNumber": 12,
+      "difficulty": "intermedio",
+      "questionType": "comparacion",
+      "prompt": "Al comparar un canal diseñado con ancho de solera convencional (ancho y bajo) frente a su equivalente de MEH (como en la pizarra del docente), ¿cuál es el resultado verdadero?",
+      "options": [
+        "Ambos canales tienen exactamente el mismo tirante normal y la misma base b.",
+        "MEH tiene menor perímetro mojado P, mayor radio hidráulico R y mayor velocidad V, pero presenta un tirante y mayor.",
+        "MEH tiene menor tirante y menor velocidad pero requiere el doble de concreto en paredes.",
+        "El canal convencional siempre presenta menor perímetro mojado que el MEH."
+      ],
+      "correctIndex": 1,
+      "explanation": "En la tabla de la pizarra del ingeniero: Normal (b=2.0, y=1.077, P=5.047, V=1.207) vs. MEH (b=1.109, y=1.338, P=4.893, V=1.222). MEH ahorra pared pero profundiza el tirante."
+    },
+    {
+      "id": "OBJ-084",
+      "topicId": "T21",
+      "blockNumber": 12,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "¿En qué situación práctica conviene proyectar una sección de Mínima Infiltración (MI) en lugar de una sección MEH?",
+      "options": [
+        "En canales excavados en tierra sobre suelos altamente permeables, donde bajar el tirante (menor carga hidrostática) mediante una base más ancha reduce las pérdidas al subsuelo.",
+        "En rápidas supercríticas de alta montaña con pendiente > 15 %.",
+        "En tuberías de PVC sometidas a golpe de ariete.",
+        "En canales revestidos de concreto armado donde no existe filtración y urge ahorrar cemento."
+      ],
+      "correctIndex": 0,
+      "explanation": "La sección MI (b/y doble que MEH) se usa en canales sin revestir permeables para disminuir la carga de agua y la pérdida por percolación."
+    },
+    {
+      "id": "OBJ-085",
+      "topicId": "T21",
+      "blockNumber": 12,
+      "difficulty": "intermedio",
+      "questionType": "clasificacion",
+      "prompt": "Entre todas las secciones trapezoidales posibles (variando el talud z), ¿cuál corresponde a la sección hidráulicamente más eficiente?",
+      "options": [
+        "La mitad de un hexágono regular (talud z = 1/√3 ≈ 0.577, inclinación 60°).",
+        "Un trapecio con talud vertical z = 0 y base igual a y/4.",
+        "Un canal rectangular muy ancho donde b = 10y.",
+        "Una sección triangular con paredes a 15°."
+      ],
+      "correctIndex": 0,
+      "explanation": "El semicírculo es la forma óptima absoluta; entre los polígonos trapezoidales, el semihexágono regular (θ = 60°, z = 0.577) es el que mejor se aproxima."
+    },
+    {
+      "id": "OBJ-086",
+      "topicId": "T22",
+      "blockNumber": 12,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "Respecto al Borde Libre (BL) en canales abiertos, ¿qué afirmación coincide exactamente con lo enfatizado en clase?",
+      "options": [
+        "En canales revestidos de concreto el borde libre siempre debe ser cero.",
+        "El borde libre protege contra oleaje, curvas y obstrucciones eventuales (como caída de piedras), pero NO está pensado para contener máximas avenidas.",
+        "El borde libre reduce a la mitad la velocidad media del flujo normal.",
+        "El borde libre se diseña específicamente para contener máximas avenidas e inundaciones extraordinarias."
+      ],
+      "correctIndex": 1,
+      "explanation": "El cuaderno subraya literalmente: 'NO es para máximas avenidas / inundaciones'. Absorbe oleaje, viento, imprecisión de rugosidad y obstrucciones."
+    },
+    {
+      "id": "OBJ-087",
+      "topicId": "T22",
+      "blockNumber": 12,
+      "difficulty": "basico",
+      "questionType": "interpretacion",
+      "prompt": "¿Qué doble problema ocurre si se diseña un canal con una velocidad media por debajo de la mínima permisible (ej. < 0.60 m/s)?",
+      "options": [
+        "Incremento brusco de la fuerza tractiva sobre los taludes.",
+        "Sedimentación de partículas sólidas (azolvamiento) y crecimiento de vegetación acuática que reduce la capacidad del canal.",
+        "Formación de ondas rodantes de Vedernikov y despegue del chorro.",
+        "Erosión severa del concreto y cavitación en los muros."
+      ],
+      "correctIndex": 1,
+      "explanation": "Las velocidades muy lentas impiden el autoarrastre de sedimentos finos, azolvan la sección y favorecen maleza acuática que sube la rugosidad n."
+    },
+    {
+      "id": "OBJ-088",
+      "topicId": "T22",
+      "blockNumber": 12,
+      "difficulty": "avanzado",
+      "questionType": "diferencia",
+      "prompt": "En el diseño de canales erosionables en tierra por el Método de la Fuerza Tractiva (Lane), ¿por qué el esfuerzo cortante crítico admisible en el talud es menor que en el fondo?",
+      "options": [
+        "Porque el concreto de los taludes tiene menor resistencia a compresión.",
+        "Porque sobre las partículas granulares del talud inclinado actúa también la componente de gravedad de su propio peso intentando hacerlas rodar hacia el fondo (factor K < 1).",
+        "Porque el perímetro mojado en el talud vale cero.",
+        "Porque la velocidad del agua siempre es mayor junto a las esquinas superiores que en el centro."
+      ],
+      "correctIndex": 1,
+      "explanation": "En taludes no cohesivos se combinan el arrastre hidráulico longitudinal y la componente gravitacional W·sen(θ), reduciendo la estabilidad mediante K = √(1 − sen²θ/sen²φ)."
+    },
+    {
+      "id": "OBJ-089",
+      "topicId": "T22",
+      "blockNumber": 12,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "¿Por qué es necesario verificar la sobre-elevación (Δy = V²·T / (g·Rc)) y los radios mínimos en curvas horizontales de canales?",
+      "options": [
+        "Para asegurar que la válvula de aire quede sumergida debajo de la solera.",
+        "Para compensar el ascenso de la superficie libre en el lado exterior por fuerza centrífuga y evitar desbordamientos o erosión externa.",
+        "Para transformar un canal subcrítico en caída vertical.",
+        "Para eliminar el coeficiente α de Coriolis en el tramo curvo."
+      ],
+      "correctIndex": 1,
+      "explanation": "En curvas circulares, la fuerza centrífuga empuja el agua hacia la pared exterior elevando su tirante Δy; el borde libre y radio mínimo evitan desbordes y desgaste."
+    },
+    {
+      "id": "OBJ-090",
+      "topicId": "T23",
+      "blockNumber": 11,
+      "difficulty": "basico",
+      "questionType": "aplicacion",
+      "prompt": "Inmediatamente aguas abajo de la bocatoma y antes de ingresar a un canal de conducción o sifón invertido, ¿qué obra se construye para retener arenas y evitar desgaste o azolve?",
+      "options": [
+        "Un partidor proporcional de cresta delgada.",
+        "Una válvula esférica de cierre rápido.",
+        "Un desarenador (cámara ensanchada y profundizada que baja la velocidad a ~0.20–0.40 m/s para decantar sólidos con compuerta de limpia).",
+        "Un salto de esquí en roca sana."
+      ],
+      "correctIndex": 2,
+      "explanation": "El desarenador reduce drásticamente la velocidad aumentando la sección para que decanten las partículas de arena hacia una tolva purgable."
+    },
+    {
+      "id": "OBJ-091",
+      "topicId": "T23",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "En el control de filtraciones bajo bocatomas cimentadas sobre suelos permeables, ¿cómo difiere el criterio de Lane respecto al de Bligh?",
+      "options": [
+        "Ambos diseñan únicamente la altura de la reja metálica de basura.",
+        "Lane asigna el triple de peso a los tramos verticales frente a los horizontales (Lv + Lh/3 >= CL·ΔH), mientras Bligh pondera igual ambas direcciones.",
+        "Bligh solo se aplica a sifones de PVC y Lane solo a canales revestidos.",
+        "Lane ignora completamente la carga hidráulica ΔH."
+      ],
+      "correctIndex": 1,
+      "explanation": "El contacto suelo-estructura es más hermético en pantallas/dentellones verticales que debajo de losas horizontales; por eso Lane pondera Lh dividido por 3."
+    },
+    {
+      "id": "OBJ-092",
+      "topicId": "T23",
+      "blockNumber": 11,
+      "difficulty": "basico",
+      "questionType": "definicion",
+      "prompt": "¿Qué función hidráulica específica cumple un aliviadero lateral instalado a lo largo de un canal de riego?",
+      "options": [
+        "Aumentar la presión manométrica interna del canal hasta superar a la atmosférica.",
+        "Evacuar automáticamente los caudales excedentes (por lluvias o maniobras) por encima de una cresta lateral protegiendo al canal contra desbordes.",
+        "Medir velocidades medias mediante isovelas.",
+        "Dividir el caudal exactamente en dos partes iguales todo el año."
+      ],
+      "correctIndex": 1,
+      "explanation": "El aliviadero lateral descarga los excesos que superan el nivel normal hacia una quebrada o cauce natural evitando la rotura de terraplenes del canal."
+    },
+    {
+      "id": "OBJ-093",
+      "topicId": "T24",
+      "blockNumber": 5,
+      "difficulty": "avanzado",
+      "questionType": "complemento",
+      "prompt": "De acuerdo con el complemento del sílabo (Unidad 4, Flujo No Permanente), ¿qué par de ecuaciones diferenciales describen la propagación de una onda o avenida en un canal abierto?",
+      "options": [
+        "La ecuación de Hagen-Poiseuille y la ley de Stokes exclusivamente.",
+        "La ecuación de Bélanger combinada con el Método de Hunter.",
+        "La fórmula de Darcy-Weisbach para flujo permanente uniforme.",
+        "Las ecuaciones de Saint-Venant (conservación de masa/continuidad y conservación de cantidad de movimiento en espacio y tiempo)."
+      ],
+      "correctIndex": 3,
+      "explanation": "Las ecuaciones de Saint-Venant acoplan ∂A/∂t + ∂Q/∂x = 0 y el balance dinámico de momentum en (x, t) para modelar flujos no permanentes en canales."
+    },
+    {
+      "id": "OBJ-094",
+      "topicId": "T24",
+      "blockNumber": 5,
+      "difficulty": "intermedio",
+      "questionType": "diferencia",
+      "prompt": "¿Qué diferencia fundamental distingue al Flujo No Permanente (Saint-Venant) frente al Flujo Gradualmente Variado Permanente?",
+      "options": [
+        "Saint-Venant solo aplica a canales circulares llenos a presión.",
+        "En Saint-Venant tanto el caudal como el tirante varían en el espacio y en el tiempo, exigiendo condiciones iniciales y de borde temporales; en FGV permanente el perfil solo cambia en x.",
+        "FGV permanente no utiliza ninguna pendiente de fricción Sf.",
+        "Saint-Venant supone que Q es constante en todo el año y FGV supone apertura súbita de compuertas."
+      ],
+      "correctIndex": 1,
+      "explanation": "El FGV permanente calcula una única foto espacial estacionaria (dy/dx); el flujo no permanente sigue la evolución temporal de hidrogramas u ondas (x, t)."
+    },
+    {
+      "id": "OBJ-095",
+      "topicId": "T02",
+      "blockNumber": 1,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "Al diseñar una conducción larga por gravedad que alimenta un sifón PVC, ¿por qué se calculan primero los diámetros límites D_min y D_max a partir de V_max y V_min?",
+      "options": [
+        "Para evitar tener que calcular pérdidas por fricción de Darcy-Weisbach.",
+        "Para seleccionar un diámetro comercial que garantice simultáneamente autolimpieza (sin sedimentación) y protección contra erosión/desgaste del tubo.",
+        "Para convertir la tubería en un canal trapezoidal de MEH.",
+        "Para obligar a que el número de Reynolds sea exactamente igual a 2000."
+      ],
+      "correctIndex": 1,
+      "explanation": "Tal como se desarrolló en el cuaderno (sifón PVC 15 L/s), las velocidades admisibles acotan el diámetro comercial entre un mínimo (no erosionar) y máximo (no sedimentar)."
+    },
+    {
+      "id": "OBJ-096",
+      "topicId": "T07",
+      "blockNumber": 3,
+      "difficulty": "intermedio",
+      "questionType": "normativa",
+      "prompt": "¿Qué entidad opera y administra los servicios de saneamiento en el ámbito RURAL frente al ámbito URBANO según la normativa peruana vista en clase?",
+      "options": [
+        "ALA en ámbito rural y AAA en ámbito urbano.",
+        "MTC en ámbito rural y Ministerio de Energía en ámbito urbano.",
+        "Únicamente comunidades nativas sin registro en ambos ámbitos.",
+        "JASS (Juntas Administradoras) en ámbito rural y EPS (Empresas Prestadoras) en ámbito urbano."
+      ],
+      "correctIndex": 3,
+      "explanation": "Las JASS gestionan sistemas rurales de agua potable y saneamiento, mientras las EPS operan en ciudades/ámbito urbano bajo las normas OS del RNE."
+    },
+    {
+      "id": "OBJ-097",
+      "topicId": "T10",
+      "blockNumber": 5,
+      "difficulty": "intermedio",
+      "questionType": "completar",
+      "prompt": "Cuando un canal con pendiente fuerte (S0 > Sc) pasa bruscamente a una pendiente muy suave (S0 < Sc) tras un pie de rápida, el cambio de flujo supercrítico a subcrítico se produce normalmente mediante:",
+      "options": [
+        "Un resalto hidráulico donde los tirantes se relacionan por conservación de Fuerza Específica.",
+        "Un flujo laminar parabólico de Hagen-Poiseuille.",
+        "Un descenso hacia el tirante nulo en el fondo.",
+        "Una curva de abatimiento suave M2 sin disipación."
+      ],
+      "correctIndex": 0,
+      "explanation": "Pasar de régimen supercrítico (rápida) a subcrítico (canal suave) exige disipar energía mediante un resalto hidráulico."
+    },
+    {
+      "id": "OBJ-098",
+      "topicId": "T18",
+      "blockNumber": 11,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "En un cruce de carretera mediante alcantarilla bajo el Manual ANA, si los suelos circundantes son finos y además la vía soporta tránsito pesado, ¿qué dos criterios constructivos resultan críticos?",
+      "options": [
+        "Collarines transversales contra tubificación y cobertura mínima reglamentaria (0.90 m en carretera) sobre la clave del tubo.",
+        "Diseñar la alcantarilla como flujo supercrítico Tipo VI sin transiciones.",
+        "Instalar válvulas de purga de aire en la solera inferior.",
+        "Eliminar el enrocado de salida y dejar el tubo expuesto a ras de la llanta."
+      ],
+      "correctIndex": 0,
+      "explanation": "La cobertura mínima protege el tubo frente a cargas vivas vehiculares y los collarines alargan la línea de percolación evitando erosión interna (tubificación)."
+    },
+    {
+      "id": "OBJ-099",
+      "topicId": "T14",
+      "blockNumber": 7,
+      "difficulty": "intermedio",
+      "questionType": "aplicacion",
+      "prompt": "Al medir un caudal con vertedero rectangular o triangular de pared delgada, ¿dónde y por qué debe leerse la carga hidráulica H aguas arriba de la cresta?",
+      "options": [
+        "Exactamente encima del borde metálico de la cresta donde el tirante es mínimo.",
+        "En el colchón inferior donde impacta la lámina vertiente.",
+        "Al final del canal a más de un kilómetro de distancia.",
+        "A una distancia >= 4H aguas arriba de la cresta para evitar la zona donde la superficie ya descendió por la curva de abatimiento sobre el vertedero."
+      ],
+      "correctIndex": 3,
+      "explanation": "Encima de la cresta la lámina cae (~0.85H o menos); medir allí subestimaría gravemente el caudal real, por eso se mide en zona sin perturbación (>= 4H aguas arriba)."
+    },
+    {
+      "id": "OBJ-100",
+      "topicId": "T21",
+      "blockNumber": 12,
+      "difficulty": "avanzado",
+      "questionType": "integracion",
+      "prompt": "¿Qué afirmación integra correctamente el criterio de diseño de un canal de riego principal desde la bocatoma hasta una quebrada profunda?",
+      "options": [
+        "El canal capta sin desarenador, diseña el borde libre para contener máximas avenidas y cruza la quebrada con una alcantarilla Tipo VI supercrítica.",
+        "Se diseña el canal con R = A/T y Froude con Dh = A/P, eliminando las transiciones para aumentar pérdidas.",
+        "La bocatoma capta con protección contra tubificación (Lane); el desarenador decanta arenas; el canal prismático conduce en FPU (Manning/MEH o Normal) con BL; y la quebrada profunda se salva por sifón invertido (ΔZ > ∑h) o acueducto.",
+        "Todo el sistema funciona exclusivamente mediante uso primario sin licencia de la ANA."
+      ],
+      "correctIndex": 2,
+      "explanation": "Integra correctamente la cadena real de obras hidráulicas vistas en el semestre y en las pizarras del docente."
+    }
+  ],
+  "written": [
+    {
+      "id": "DEV-01",
+      "topicId": "T01",
+      "blockNumber": 1,
+      "points": 3,
+      "prompt": "¿Qué es físicamente un canal abierto y en qué se diferencia hidráulicamente de un conducto cerrado a presión?"
+    },
+    {
+      "id": "DEV-02",
+      "topicId": "T02",
+      "blockNumber": 1,
+      "points": 4,
+      "prompt": "Explique qué sucede físicamente en una tubería si: (a) la presión interna iguala a la atmosférica (P_man = 0), y (b) si la presión externa supera a la interna."
+    },
+    {
+      "id": "DEV-03",
+      "topicId": "T04",
+      "blockNumber": 2,
+      "points": 3,
+      "prompt": "¿Qué es la Seguridad Hídrica, cuáles son sus pilares principales y por qué una cuenca regulada contribuye a ella?"
+    },
+    {
+      "id": "DEV-04",
+      "topicId": "T06",
+      "blockNumber": 3,
+      "points": 3,
+      "prompt": "Según la Constitución (Art. 7-A) y la Ley N.° 29338, ¿cuál es la naturaleza jurídica del agua en el Perú y qué funciones diferencian a la ANA, AAA y ALA?"
+    },
+    {
+      "id": "DEV-05",
+      "topicId": "T07",
+      "blockNumber": 3,
+      "points": 4,
+      "prompt": "Explique el orden de prioridad de usos de la Ley N.° 29338 y la diferencia práctica entre Licencia, Permiso y Autorización de uso de agua."
+    },
+    {
+      "id": "DEV-06",
+      "topicId": "T09",
+      "blockNumber": 4,
+      "points": 3,
+      "prompt": "Explique qué mide físicamente el Radio Hidráulico (R), en qué se diferencia del perímetro mojado (P) y de la profundidad hidráulica (Dh)."
+    },
+    {
+      "id": "DEV-07",
+      "topicId": "T10",
+      "blockNumber": 5,
+      "points": 3,
+      "prompt": "¿Cuál es la diferencia conceptual entre flujo permanente y flujo uniforme, y en qué casos un flujo puede ser permanente pero no uniforme?"
+    },
+    {
+      "id": "DEV-08",
+      "topicId": "T10",
+      "blockNumber": 5,
+      "points": 4,
+      "prompt": "¿Cuál es la diferencia física e hidráulica entre el Flujo Gradualmente Variado (FGV) y el Flujo Rápidamente Variado (FRV)? Incluya ejemplos reales de cada uno."
+    },
+    {
+      "id": "DEV-09",
+      "topicId": "T10",
+      "blockNumber": 5,
+      "points": 3,
+      "prompt": "¿Qué es el Número de Froude, qué fuerzas compara y por qué determina dónde se ubica la sección de control hidráulico?"
+    },
+    {
+      "id": "DEV-10",
+      "topicId": "T11",
+      "blockNumber": 6,
+      "points": 3,
+      "prompt": "En la ecuación de Manning, ¿qué mide físicamente el coeficiente n, tiene unidades o es adimensional, y qué ocurre con V y el tirante normal si n aumenta manteniendo Q y S0 constantes?"
+    },
+    {
+      "id": "DEV-11",
+      "topicId": "T11",
+      "blockNumber": 6,
+      "points": 3,
+      "prompt": "¿Por qué en un conducto circular parcialmente lleno (como alcantarillas o colectores) el caudal máximo y la velocidad máxima no ocurren cuando el tubo va completamente lleno?"
+    },
+    {
+      "id": "DEV-12",
+      "topicId": "T13",
+      "blockNumber": 7,
+      "points": 3,
+      "prompt": "Explique qué es aforar, qué diferencia existe entre un limnímetro y un limnígrafo, y cómo se determina el caudal mediante un correntómetro (molinete)."
+    },
+    {
+      "id": "DEV-13",
+      "topicId": "T14",
+      "blockNumber": 7,
+      "points": 3,
+      "prompt": "Compare un vertedero clásico frente a una canaleta Parshall como estructuras de aforo: ventajas, desventajas y cuándo conviene elegir cada uno."
+    },
+    {
+      "id": "DEV-14",
+      "topicId": "T15",
+      "blockNumber": 8,
+      "points": 4,
+      "prompt": "Explique qué son los tirantes alternos y los tirantes conjugados, qué magnitud conserva cada par y en qué obras reales se observa cada uno."
+    },
+    {
+      "id": "DEV-15",
+      "topicId": "T16",
+      "blockNumber": 9,
+      "points": 4,
+      "prompt": "Explique con sus propias palabras qué es un resalto hidráulico, qué magnitud se conserva en él (y por qué no la energía), y en qué estructuras hidráulicas de ingeniería civil se utiliza."
+    },
+    {
+      "id": "DEV-16",
+      "topicId": "T16",
+      "blockNumber": 9,
+      "points": 3,
+      "prompt": "¿En qué se diferencia el cálculo del resalto hidráulico en un canal rectangular frente a un canal trapezoidal, y qué sucede si el tirante aguas abajo es menor que el tirante conjugado y2?"
+    },
+    {
+      "id": "DEV-17",
+      "topicId": "T17",
+      "blockNumber": 10,
+      "points": 4,
+      "prompt": "Explique qué es una sección de control en Flujo Gradualmente Variado (FGV), hacia dónde se calcula un perfil subcrítico vs. supercrítico y en qué se diferencian el Paso Directo y el Paso Estándar."
+    },
+    {
+      "id": "DEV-18",
+      "topicId": "T17",
+      "blockNumber": 10,
+      "points": 3,
+      "prompt": "Describa qué es una curva de remanso M1 y una curva de abatimiento M2, indicando el tipo de pendiente de fondo y un ejemplo real donde aparece cada una."
+    },
+    {
+      "id": "DEV-19",
+      "topicId": "T18",
+      "blockNumber": 11,
+      "points": 3,
+      "prompt": "¿Qué función cumplen las transiciones hidráulicas (rectas y alabeadas) y qué riesgos se presentan si en un canal supercrítico se diseña una transición brusca?"
+    },
+    {
+      "id": "DEV-20",
+      "topicId": "T18",
+      "blockNumber": 11,
+      "points": 4,
+      "prompt": "Explique los criterios clave de alcantarillas según ANA y MTC: (a) ¿por qué ANA prohíbe flujo supercrítico y pide collarines?, y (b) ¿por qué MTC exige >= 25 % de borde libre y distingue control entrada vs. salida?"
+    },
+    {
+      "id": "DEV-21",
+      "topicId": "T19",
+      "blockNumber": 11,
+      "points": 3,
+      "prompt": "Explique cuándo se elige un sifón invertido frente a un acueducto o una alcantarilla, bajo qué principio trabaja y qué dispositivos de protección o limpieza debe incluir."
+    },
+    {
+      "id": "DEV-22",
+      "topicId": "T20",
+      "blockNumber": 11,
+      "points": 4,
+      "prompt": "En el diseño de caídas verticales y rápidas hidráulicas: (a) ¿por qué debe ventilarse debajo de la lámina vertiente en una caída?, y (b) ¿por qué el Manual ANA exige doble rugosidad (0.010 y 0.014) en rápidas?"
+    },
+    {
+      "id": "DEV-23",
+      "topicId": "T20",
+      "blockNumber": 11,
+      "points": 4,
+      "prompt": "Explique qué criterios determinan la selección entre las pozas disipadoras USBR Tipo II, Tipo III, Tipo IV y Tipo VI, y qué son las ondas rodantes de Vedernikov."
+    },
+    {
+      "id": "DEV-24",
+      "topicId": "T21",
+      "blockNumber": 12,
+      "points": 3,
+      "prompt": "¿Qué es la Máxima Eficiencia Hidráulica (MEH), qué relación cumple siempre su radio hidráulico y qué ventajas y desventajas presenta frente a un canal normal ancho?"
+    },
+    {
+      "id": "DEV-25",
+      "topicId": "T21",
+      "blockNumber": 12,
+      "points": 3,
+      "prompt": "Explique la diferencia entre una sección de Máxima Eficiencia Hidráulica (MEH) y una sección de Mínima Infiltración (MI), indicando en qué tipo de canal se usa cada una."
+    },
+    {
+      "id": "DEV-26",
+      "topicId": "T22",
+      "blockNumber": 12,
+      "points": 3,
+      "prompt": "¿Qué función cumple el Borde Libre (BL) en un canal, por qué NO debe diseñarse para contener máximas avenidas y qué consecuencias traen velocidades fuera del rango admisible?"
+    },
+    {
+      "id": "DEV-27",
+      "topicId": "T22",
+      "blockNumber": 12,
+      "points": 3,
+      "prompt": "En el diseño de canales en tierra (no revestidos), ¿qué diferencia existe entre el Método de la Velocidad Máxima Permisible y el Método de la Fuerza Tractiva de Lane?"
+    },
+    {
+      "id": "DEV-28",
+      "topicId": "T12",
+      "blockNumber": 6,
+      "points": 3,
+      "prompt": "¿Qué es la rugosidad compuesta en un canal, cuándo se presenta en la práctica y qué diferencia hay entre analizar rugosidad compuesta y sección compuesta?"
+    },
+    {
+      "id": "DEV-29",
+      "topicId": "T23",
+      "blockNumber": 11,
+      "points": 4,
+      "prompt": "Explique las funciones específicas de una bocatoma, un desarenador, un partidor y un aliviadero lateral dentro de un sistema integral de canal de riego."
+    },
+    {
+      "id": "DEV-30",
+      "topicId": "T24",
+      "blockNumber": 5,
+      "points": 3,
+      "prompt": "Como complemento del sílabo de la Unidad 4, ¿qué describe el Flujo No Permanente en canales (ecuaciones de Saint-Venant) y en qué se diferencia del Flujo Gradualmente Variado permanente?"
+    }
+  ]
+}

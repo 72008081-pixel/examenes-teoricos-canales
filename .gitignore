@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.aux
+*.out
+*.toc
+node_modules/
+scratch/
+*.jpg
+*.jpeg
+*.png
+!assets/images/**
+!assets/icons/**

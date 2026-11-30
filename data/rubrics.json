@@ -1,0 +1,2646 @@
+{
+  "DEV-01": {
+    "questionId": "DEV-01",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "superficie_libre",
+        "label": "Superficie libre expuesta a presión atmosférica",
+        "weight": 1.0,
+        "patterns": [
+          "superficie libre",
+          "pelo libre",
+          "presion atmosferica",
+          "patm",
+          "abierta al aire",
+          "contacto con la atmosfera"
+        ]
+      },
+      {
+        "id": "gravedad",
+        "label": "Impulsado por gravedad / pendiente de fondo",
+        "weight": 0.9,
+        "patterns": [
+          "gravedad",
+          "pendiente",
+          "peso propio",
+          "inclinacion del fondo"
+        ]
+      },
+      {
+        "id": "tuberia_presion",
+        "label": "Conducto a presión va lleno por diferencia de presión hidráulica",
+        "weight": 1.1,
+        "patterns": [
+          "tubo lleno",
+          "totalmente lleno",
+          "sin superficie libre",
+          "diferencia de presion",
+          "gradiente hidraulico",
+          "presion interna",
+          "mayor a la atmosferica"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "ejemplo_canal",
+        "label": "Ejemplo válido (riego, río o tubo parcialmente lleno)",
+        "weight": 0.4,
+        "patterns": [
+          "alcantarilla",
+          "parcialmente llena",
+          "canal de riego",
+          "rio",
+          "lgh"
+        ]
+      }
+    ],
+    "contrastRules": {
+      "entityA": {
+        "name": "Canal abierto",
+        "anchors": [
+          "canal",
+          "abierto",
+          "superficie libre"
+        ],
+        "valid": [
+          "superficie libre",
+          "pelo libre",
+          "atmosferica",
+          "gravedad",
+          "pendiente"
+        ],
+        "forbidden": [
+          "sin superficie libre",
+          "totalmente lleno a presion",
+          "mayor que la atmosferica"
+        ]
+      },
+      "entityB": {
+        "name": "Conducto a presión",
+        "anchors": [
+          "conducto",
+          "tuberia",
+          "tubo",
+          "cerrado",
+          "a presion"
+        ],
+        "valid": [
+          "lleno",
+          "sin superficie libre",
+          "diferencia de presion",
+          "gradiente",
+          "presion interna"
+        ],
+        "forbidden": [
+          "superficie libre expuesta",
+          "presion atmosferica constante"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "en un canal abierto no actua la gravedad",
+      "el canal abierto funciona a presion interna mayor que la atmosferica",
+      "una tuberia a presion tiene superficie libre"
+    ],
+    "modelAnswer": "Un canal abierto es una conducción en la que el líquido fluye manteniendo una superficie libre sometida a la presión atmosférica constante, impulsado por la gravedad a lo largo de la pendiente del fondo. Se diferencia de un conducto cerrado a presión porque este último circula totalmente lleno, carece de superficie libre y el flujo es impulsado por una diferencia de presión hidráulica (gradiente piezométrico).",
+    "recommendation": "Incluye siempre los tres ejes: superficie libre a P_atm, gravedad/pendiente en canal, frente a conducto lleno sin superficie libre movido por presión."
+  },
+  "DEV-02": {
+    "questionId": "DEV-02",
+    "points": 4,
+    "essentialConcepts": [
+      {
+        "id": "pman_cero",
+        "label": "Si P_int = P_atm: LGH toca la tubería y trabaja como flujo libre / canal",
+        "weight": 1.2,
+        "patterns": [
+          "superficie libre",
+          "como canal",
+          "como un canal",
+          "por gravedad",
+          "lgh coincide",
+          "deja de trabajar a presion",
+          "sin presion interna"
+        ]
+      },
+      {
+        "id": "vacio_parcial",
+        "label": "Si P_ext > P_int: presión negativa o vacío parcial (LGH debajo del tubo)",
+        "weight": 0.9,
+        "patterns": [
+          "presion negativa",
+          "presion manometrica negativa",
+          "vacio",
+          "lgh cae debajo",
+          "debajo del tubo"
+        ]
+      },
+      {
+        "id": "aplastamiento",
+        "label": "Riesgo de aplastamiento / colapso en tuberías flexibles",
+        "weight": 0.9,
+        "patterns": [
+          "aplastamiento",
+          "aplastar",
+          "colapso"
+        ]
+      },
+      {
+        "id": "cavitacion_aire",
+        "label": "Cavitación, ruptura de columna y/o succión de aire por fisuras",
+        "weight": 1.0,
+        "patterns": [
+          "cavitacion",
+          "succiona aire",
+          "entra aire",
+          "entrada de aire",
+          "ruptura de columna"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "ejemplos_clase",
+        "label": "Ejemplos de clase (alcantarilla, descarga, sifón normal, golpe de ariete, succión de bomba)",
+        "weight": 0.4,
+        "patterns": [
+          "alcantarilla",
+          "sifon",
+          "golpe de ariete",
+          "succion de bomba",
+          "boquilla"
+        ]
+      }
+    ],
+    "contrastRules": {
+      "entityA": {
+        "name": "P_int = P_atm",
+        "anchors": [
+          "iguala",
+          "igual a la atmosferica",
+          "manometrica cero",
+          "pman=0",
+          "caso a",
+          "primero"
+        ],
+        "valid": [
+          "superficie libre",
+          "canal",
+          "gravedad",
+          "lgh coincide"
+        ],
+        "forbidden": [
+          "aplastamiento",
+          "cavitacion por vacio"
+        ]
+      },
+      "entityB": {
+        "name": "P_ext > P_int",
+        "anchors": [
+          "externa supera",
+          "externa es mayor",
+          "mayor a la interna",
+          "caso b",
+          "segundo"
+        ],
+        "valid": [
+          "vacio",
+          "negativa",
+          "aplastamiento",
+          "cavitacion",
+          "succion",
+          "aire",
+          "ruptura"
+        ],
+        "forbidden": []
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "cuando la presion externa es mayor no pasa nada",
+      "la presion manometrica negativa aumenta el caudal por gravedad como canal abierto"
+    ],
+    "modelAnswer": "Cuando la presión interna iguala a la atmosférica (P_man = 0), la LGH desciende hasta coincidir con la tubería y esta deja de funcionar a presión, comportándose como flujo a superficie libre por gravedad (como una alcantarilla o boquilla de descarga). Cuando la presión atmosférica externa supera a la interna aparece vacío parcial (presión manométrica negativa, LGH bajo el conducto), lo cual genera riesgo de aplastamiento en tubos flexibles, entrada de aire por fisuras que corta el flujo, y cavitación con ruptura de columna líquida (típico en sifones elevados, succión de bombas y golpe de ariete).",
+    "recommendation": "Recuerda las dos preguntas del cuaderno: P_man = 0 → flujo libre (canal); P_ext > P_int → vacío parcial (aplastamiento + cavitación + succión de aire)."
+  },
+  "DEV-03": {
+    "questionId": "DEV-03",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "cantidad_calidad",
+        "label": "Garantizar agua en cantidad suficiente y calidad adecuada",
+        "weight": 1.1,
+        "patterns": [
+          "cantidad",
+          "calidad"
+        ]
+      },
+      {
+        "id": "ecosistema_riesgos",
+        "label": "Cuidar el balance ecológico / ecosistemas y proteger contra riesgos hídricos",
+        "weight": 1.0,
+        "patterns": [
+          "balance ecologico",
+          "ecosistema",
+          "riesgos hidricos",
+          "inundaciones",
+          "sequias",
+          "sostenible"
+        ]
+      },
+      {
+        "id": "cuenca_regulada",
+        "label": "Cuenca regulada con presas y compuertas almacena en lluvia y controla avenidas/estiaje",
+        "weight": 0.9,
+        "patterns": [
+          "presa",
+          "represa",
+          "compuerta",
+          "almacenar",
+          "regular",
+          "inundacion",
+          "huayco",
+          "estiaje",
+          "sequia"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "caudal_ecologico",
+        "label": "Menciona caudal ecológico, seguridad alimentaria o salud",
+        "weight": 0.4,
+        "patterns": [
+          "caudal ecologico",
+          "seguridad alimentaria",
+          "desarrollo sostenible"
+        ]
+      }
+    ],
+    "contrastRules": null,
+    "requiredNegations": [],
+    "criticalErrors": [
+      "seguridad hidrica es solo construir canales sin importar la calidad",
+      "una cuenca regulada provoca mas huaycos"
+    ],
+    "modelAnswer": "La seguridad hídrica es la capacidad de garantizar y cuidar el recurso hídrico en cantidad suficiente y calidad adecuada para la población y actividades productivas, protegiendo al mismo tiempo el balance ecológico y reduciendo la vulnerabilidad ante riesgos hídricos. Una cuenca regulada contribuye mediante presas y compuertas que almacenan agua en épocas húmedas, evitan inundaciones o huaycos y aseguran suministro en estiaje y caudal ecológico.",
+    "recommendation": "Incluye siempre los tres pilares del cuaderno: cantidad, calidad y balance ecológico, más el rol de represas/compuertas frente a sequías e inundaciones."
+  },
+  "DEV-04": {
+    "questionId": "DEV-04",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "patrimonio",
+        "label": "Patrimonio de la Nación, dominio público, inalienable e imprescriptible (sin propiedad privada)",
+        "weight": 1.2,
+        "patterns": [
+          "patrimonio de la nacion",
+          "dominio publico",
+          "inalienable",
+          "imprescriptible",
+          "no hay propiedad privada",
+          "no es propiedad privada",
+          "no pertenece a nadie",
+          "consumo humano"
+        ]
+      },
+      {
+        "id": "ana",
+        "label": "ANA como ente rector máximo nacional del SNGRH",
+        "weight": 0.9,
+        "patterns": [
+          "ana",
+          "ente rector",
+          "maxima autoridad",
+          "autoridad nacional"
+        ]
+      },
+      {
+        "id": "aaa_ala",
+        "label": "AAA segunda instancia regional vs. ALA primera instancia local",
+        "weight": 0.9,
+        "patterns": [
+          "aaa",
+          "segunda instancia",
+          "regional",
+          "ala",
+          "primera instancia",
+          "local"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "instrumentos",
+        "label": "Menciona cuencas, PGRHC, RETA o Art. 7-A",
+        "weight": 0.3,
+        "patterns": [
+          "pgrhc",
+          "reta",
+          "cuenca",
+          "art 7",
+          "7-a"
+        ]
+      }
+    ],
+    "contrastRules": {
+      "entityA": {
+        "name": "AAA",
+        "anchors": [
+          "aaa",
+          "administrativa del agua"
+        ],
+        "valid": [
+          "segunda instancia",
+          "regional",
+          "supervisa",
+          "gran cuenca"
+        ],
+        "forbidden": [
+          "primera instancia local",
+          "ente rector maximo nacional"
+        ]
+      },
+      "entityB": {
+        "name": "ALA",
+        "anchors": [
+          "ala",
+          "local de agua"
+        ],
+        "valid": [
+          "primera instancia",
+          "local",
+          "contacto directo"
+        ],
+        "forbidden": [
+          "segunda instancia",
+          "ente rector maximo"
+        ]
+      }
+    },
+    "requiredNegations": [
+      "no hay propiedad privada",
+      "no es propiedad",
+      "no tiene dueno privado",
+      "inalienable",
+      "imprescriptible"
+    ],
+    "criticalErrors": [
+      "el agua tiene propiedad privada",
+      "el dueno de la tierra es dueno del agua",
+      "la ala es segunda instancia y la aaa es primera"
+    ],
+    "modelAnswer": "Según el Art. 7-A constitucional y el Art. 2 de la Ley N.° 29338, el agua es patrimonio de la Nación y bien de dominio público inalienable e imprescriptible; no existe propiedad privada sobre el agua y el Estado prioriza el consumo humano. La ANA es el ente rector máximo del Sistema Nacional de Gestión de los Recursos Hídricos; la AAA es su órgano regional de segunda instancia administrativa y supervisión; y la ALA constituye la primera instancia local en contacto con los usuarios.",
+    "recommendation": "Destaca claramente: patrimonio de la Nación (sin propiedad privada), ANA rectora, AAA segunda instancia y ALA primera instancia."
+  },
+  "DEV-05": {
+    "questionId": "DEV-05",
+    "points": 4,
+    "essentialConcepts": [
+      {
+        "id": "prelacion",
+        "label": "Orden estricto Art. 35: 1.° Primario, 2.° Poblacional, 3.° Productivo",
+        "weight": 1.1,
+        "patterns": [
+          "primario",
+          "poblacional",
+          "productivo",
+          "orden",
+          "prioridad"
+        ]
+      },
+      {
+        "id": "licencia",
+        "label": "Licencia: uso permanente/estable de plazo indeterminado",
+        "weight": 1.0,
+        "patterns": [
+          "licencia",
+          "indeterminado",
+          "permanente",
+          "subsista la actividad",
+          "definido"
+        ]
+      },
+      {
+        "id": "permiso",
+        "label": "Permiso: eventual sobre excedentes o superávit hídrico",
+        "weight": 1.0,
+        "patterns": [
+          "permiso",
+          "superavit",
+          "sobrante",
+          "excedente",
+          "eventual"
+        ]
+      },
+      {
+        "id": "autorizacion",
+        "label": "Autorización: plazo determinado (<=2 años) para estudios u obras",
+        "weight": 0.9,
+        "patterns": [
+          "autorizacion",
+          "temporal",
+          "2 anos",
+          "dos anos",
+          "estudios",
+          "obras"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "primario_sin_titulo",
+        "label": "Uso primario sin licencia/gratuito o distinción consuntivo",
+        "weight": 0.4,
+        "patterns": [
+          "gratuito",
+          "sin licencia",
+          "sin titulo",
+          "consuntivo",
+          "caducidad"
+        ]
+      }
+    ],
+    "contrastRules": {
+      "entityA": {
+        "name": "Permiso",
+        "anchors": [
+          "permiso"
+        ],
+        "valid": [
+          "superavit",
+          "excedente",
+          "sobrante",
+          "eventual"
+        ],
+        "forbidden": [
+          "estudios u obras hasta dos anos",
+          "plazo fijo maximo 2 anos"
+        ]
+      },
+      "entityB": {
+        "name": "Autorización",
+        "anchors": [
+          "autorizacion"
+        ],
+        "valid": [
+          "obra",
+          "estudio",
+          "lavado",
+          "temporal",
+          "2 anos",
+          "dos anos",
+          "plazo determinado"
+        ],
+        "forbidden": [
+          "superavit hidrico eventual"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "productivo tiene prioridad sobre poblacional",
+      "uso primario requiere licencia",
+      "permiso es para ejecutar obras de 2 anos y autorizacion para superavit"
+    ],
+    "modelAnswer": "El Art. 35 de la Ley N.° 29338 establece el orden estricto: 1.° Uso Primario (necesidades básicas directas en fuente, gratuito y sin título), 2.° Uso Poblacional (redes potables) y 3.° Uso Productivo (agrario, energético, minero, etc.). En derechos de uso: la Licencia es indeterminada y estable para usos permanentes mientras subsista la actividad; el Permiso es de ejercicio eventual sobre aguas sobrantes en épocas de superávit hídrico (Art. 58); y la Autorización es temporal (máximo 2 años prorrogables una vez) exclusivamente para estudios, ejecución de obras o lavado de suelos (Art. 62).",
+    "recommendation": "No confundas Permiso (excedentes/superávit eventual) con Autorización (estudios u obras con plazo máximo de dos años)."
+  },
+  "DEV-06": {
+    "questionId": "DEV-06",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "radio_def",
+        "label": "R = A/P y mide eficiencia geométrica frente a fricción",
+        "weight": 1.2,
+        "patterns": [
+          "area entre perimetro",
+          "a/p",
+          "eficiencia",
+          "friccion",
+          "manning",
+          "conduccion"
+        ]
+      },
+      {
+        "id": "perimetro_def",
+        "label": "Perímetro mojado es contorno sólido en contacto con el agua",
+        "weight": 0.9,
+        "patterns": [
+          "contorno",
+          "frontera solida",
+          "pared",
+          "contacto con el agua",
+          "rozamiento",
+          "revestimiento"
+        ]
+      },
+      {
+        "id": "dh_def",
+        "label": "Profundidad hidráulica Dh = A/T usa espejo de agua y se usa en Froude",
+        "weight": 0.9,
+        "patterns": [
+          "profundidad hidraulica",
+          "a/t",
+          "espejo de agua",
+          "ancho superficial",
+          "tirante medio",
+          "froude"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "rectangulo_o_circular",
+        "label": "Ejemplo en rectángulo (Dh=y) o tubo lleno (R=D/4)",
+        "weight": 0.3,
+        "patterns": [
+          "d/4",
+          "rectangular",
+          "critico"
+        ]
+      }
+    ],
+    "contrastRules": {
+      "entityA": {
+        "name": "Radio hidráulico",
+        "anchors": [
+          "radio hidraulico",
+          "radio"
+        ],
+        "valid": [
+          "perimetro mojado",
+          "a/p",
+          "eficiencia",
+          "manning",
+          "chezy"
+        ],
+        "forbidden": [
+          "entre el espejo de agua",
+          "a/t",
+          "para calcular froude exclusivamente"
+        ]
+      },
+      "entityB": {
+        "name": "Profundidad hidráulica",
+        "anchors": [
+          "profundidad hidraulica",
+          "tirante medio",
+          "dh"
+        ],
+        "valid": [
+          "espejo de agua",
+          "ancho superficial",
+          "a/t",
+          "froude",
+          "critico"
+        ],
+        "forbidden": [
+          "area entre perimetro",
+          "a/p"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "radio hidraulico es area entre espejo de agua",
+      "radio hidraulico es a/t",
+      "profundidad hidraulica es a/p",
+      "perimetro mojado es el ancho de la superficie libre"
+    ],
+    "modelAnswer": "El Radio Hidráulico (R = A/P) relaciona el área mojada con el perímetro mojado y mide la eficiencia geométrica de conducción: a mayor R para una misma área, menor frenado relativo ofrece la pared sólida y mayor velocidad desarrolla el flujo (entra en Manning y Chézy). Se diferencia del perímetro mojado P porque P es solo la longitud sólida sumergida que genera fricción; y se diferencia de la profundidad hidráulica (Dh = A/T), que divide el área entre el espejo de agua superficial para representar el tirante medio usado en el Número de Froude.",
+    "recommendation": "Asocia siempre: R = A/P → Manning/eficiencia; Dh = A/T → Froude/espejo de agua."
+  },
+  "DEV-07": {
+    "questionId": "DEV-07",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "permanente",
+        "label": "Permanente: variables no cambian con el tiempo (criterio temporal)",
+        "weight": 1.1,
+        "patterns": [
+          "tiempo",
+          "no cambia con el tiempo",
+          "constante en el tiempo",
+          "temporal",
+          "estacionario"
+        ]
+      },
+      {
+        "id": "uniforme",
+        "label": "Uniforme: tirante y velocidad no cambian a lo largo de la distancia/espacio",
+        "weight": 1.1,
+        "patterns": [
+          "espacio",
+          "distancia",
+          "a lo largo del canal",
+          "longitud",
+          "trayectoria",
+          "espacial"
+        ]
+      },
+      {
+        "id": "ejemplo_m1",
+        "label": "Ejemplo válido: remanso o caída con caudal constante en el tiempo",
+        "weight": 0.8,
+        "patterns": [
+          "remanso",
+          "caida",
+          "presa",
+          "compuerta",
+          "fgv",
+          "frv",
+          "resalto",
+          "variado",
+          "cambia el tirante"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "derivadas",
+        "label": "Menciona ∂/∂t=0 vs ∂/∂x=0 o triple paralelismo",
+        "weight": 0.3,
+        "patterns": [
+          "paralelo",
+          "s0",
+          "sf",
+          "sw"
+        ]
+      }
+    ],
+    "contrastRules": {
+      "entityA": {
+        "name": "Flujo permanente",
+        "anchors": [
+          "permanente"
+        ],
+        "valid": [
+          "tiempo",
+          "temporal",
+          "reloj",
+          "instante"
+        ],
+        "forbidden": [
+          "a lo largo del canal no varia en distancia"
+        ]
+      },
+      "entityB": {
+        "name": "Flujo uniforme",
+        "anchors": [
+          "uniforme"
+        ],
+        "valid": [
+          "espacio",
+          "distancia",
+          "largo",
+          "espacial",
+          "tramo",
+          "seccion a seccion"
+        ],
+        "forbidden": [
+          "respecto al tiempo exclusivamente"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "permanente y uniforme significan exactamente lo mismo",
+      "permanente significa que no varia en el espacio y uniforme en el tiempo"
+    ],
+    "modelAnswer": "La diferencia radica en la variable respecto a la cual no cambia el flujo: es permanente cuando el caudal, tirante y velocidad en una sección fija no varían con el tiempo (criterio temporal); y es uniforme cuando el tirante y la velocidad se mantienen constantes a lo largo de la trayectoria del canal (criterio espacial). Un flujo es permanente pero no uniforme en una curva de remanso (M1) detrás de una presa o en una caída a caudal constante: aunque pasan los minutos sin cambiar el caudal, el tirante cambia a lo largo del canal.",
+    "recommendation": "Fija esta regla mental: Permanente = Tiempo; Uniforme = Espacio/Distancia."
+  },
+  "DEV-08": {
+    "questionId": "DEV-08",
+    "points": 4,
+    "essentialConcepts": [
+      {
+        "id": "fgv_cambio",
+        "label": "FGV: variación lenta/suave en tramos largos",
+        "weight": 1.0,
+        "patterns": [
+          "suave",
+          "lento",
+          "progresivo",
+          "gradual",
+          "largo",
+          "extenso",
+          "gran distancia"
+        ]
+      },
+      {
+        "id": "frv_cambio",
+        "label": "FRV: variación brusca/violenta en distancia corta",
+        "weight": 1.0,
+        "patterns": [
+          "brusco",
+          "violento",
+          "abrupto",
+          "repentino",
+          "corto",
+          "corta distancia",
+          "tramo corto"
+        ]
+      },
+      {
+        "id": "presion_fuerzas",
+        "label": "FGV presión hidrostática y fricción vs. FRV presión NO hidrostática e inercia/turbulencia",
+        "weight": 1.2,
+        "patterns": [
+          "hidrostatica",
+          "friccion",
+          "no hidrostatica",
+          "curvatura",
+          "turbulencia",
+          "inercia",
+          "momentum"
+        ]
+      },
+      {
+        "id": "ejemplos",
+        "label": "Ejemplos reales (remanso/abatimiento vs. resalto/vertedero/compuerta)",
+        "weight": 0.8,
+        "patterns": [
+          "remanso",
+          "abatimiento",
+          "presa",
+          "resalto",
+          "salto",
+          "vertedero",
+          "compuerta",
+          "caida"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": {
+      "entityA": {
+        "name": "FGV",
+        "anchors": [
+          "gradualmente variado",
+          "fgv",
+          "gradual"
+        ],
+        "valid": [
+          "suave",
+          "lento",
+          "largo",
+          "extensa",
+          "hidrostatica",
+          "friccion",
+          "remanso",
+          "abatimiento"
+        ],
+        "forbidden": [
+          "brusco",
+          "violento",
+          "corta distancia",
+          "no hidrostatica",
+          "resalto hidraulico"
+        ]
+      },
+      "entityB": {
+        "name": "FRV",
+        "anchors": [
+          "rapidamente variado",
+          "frv",
+          "rapido"
+        ],
+        "valid": [
+          "brusco",
+          "violento",
+          "corto",
+          "corta",
+          "no hidrostatica",
+          "turbulencia",
+          "inercia",
+          "resalto",
+          "vertedero",
+          "compuerta"
+        ],
+        "forbidden": [
+          "suave en tramos largos",
+          "domina la friccion"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "en el gradualmente variado el tirante cambia bruscamente",
+      "en el rapidamente variado domina la friccion en tramos largos",
+      "en el frv la presion es siempre hidrostatica"
+    ],
+    "modelAnswer": "En el Flujo Gradualmente Variado (FGV) el tirante cambia de forma lenta y progresiva a lo largo de distancias extensas; sus líneas de corriente son casi rectas, la distribución de presión es hidrostática y domina la fricción del contorno (ej.: curva de remanso M1 detrás de una presa o perfil S2 en una rápida). En cambio, en el Flujo Rápidamente Variado (FRV) el tirante cambia bruscamente en una distancia muy corta, las líneas de corriente tienen fuerte curvatura (presión no hidrostática) y dominan las fuerzas de inercia y turbulencia sobre la fricción (ej.: resalto hidráulico, caída libre o paso bajo compuerta).",
+    "recommendation": "Contrasta siempre: extensión (largo vs. corto), suavidad (progresivo vs. brusco), presión (hidrostática vs. no hidrostática) y fuerza dominante (fricción vs. turbulencia/inercia)."
+  },
+  "DEV-09": {
+    "questionId": "DEV-09",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "fuerzas",
+        "label": "Compara fuerzas de inercia frente a fuerzas gravitatorias (V vs celeridad)",
+        "weight": 1.1,
+        "patterns": [
+          "inercia",
+          "gravedad",
+          "gravitatoria",
+          "celeridad",
+          "onda"
+        ]
+      },
+      {
+        "id": "regimenes",
+        "label": "Clasifica en subcrítico (Fr<1), crítico (Fr=1) y supercrítico (Fr>1)",
+        "weight": 1.0,
+        "patterns": [
+          "subcritico",
+          "critico",
+          "supercritico"
+        ]
+      },
+      {
+        "id": "control",
+        "label": "Subcrítico: ondas remontan → control aguas abajo; Supercrítico: barridas → control aguas arriba",
+        "weight": 0.9,
+        "patterns": [
+          "aguas abajo",
+          "aguas arriba",
+          "remontan",
+          "arrastradas",
+          "barridas",
+          "control"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "formula",
+        "label": "Menciona Dh=A/T o velocidad erosiva/lenta",
+        "weight": 0.3,
+        "patterns": [
+          "profundidad hidraulica",
+          "a/t",
+          "tranquilo",
+          "torrencial"
+        ]
+      }
+    ],
+    "contrastRules": {
+      "entityA": {
+        "name": "Subcrítico",
+        "anchors": [
+          "subcritico",
+          "menor que uno",
+          "menor a 1",
+          "fr<1"
+        ],
+        "valid": [
+          "aguas abajo",
+          "remontan",
+          "suben",
+          "gravedad",
+          "lento",
+          "profundo"
+        ],
+        "forbidden": [
+          "control aguas arriba",
+          "no pueden remontar"
+        ]
+      },
+      "entityB": {
+        "name": "Supercrítico",
+        "anchors": [
+          "supercritico",
+          "mayor que uno",
+          "mayor a 1",
+          "fr>1"
+        ],
+        "valid": [
+          "aguas arriba",
+          "arrastradas",
+          "barridas",
+          "inercia",
+          "rapido",
+          "torrencial"
+        ],
+        "forbidden": [
+          "control aguas abajo",
+          "ondas viajan aguas arriba"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "froude compara inercia con viscosidad",
+      "en flujo subcritico el control esta aguas arriba",
+      "en flujo supercritico el control esta aguas abajo"
+    ],
+    "modelAnswer": "El Número de Froude (Fr = V/√(g·Dh)) es un parámetro adimensional que compara las fuerzas de inercia con las fuerzas de gravedad, relacionando la velocidad del flujo con la celeridad de propagación de una onda superficial. Permite clasificar el régimen en subcrítico (Fr < 1), crítico (Fr = 1) y supercrítico (Fr > 1). En flujo subcrítico las ondas logran viajar hacia atrás, por lo que el control está aguas abajo; en supercrítico el agua es más rápida que la onda y las perturbaciones son arrastradas, quedando el control siempre aguas arriba.",
+    "recommendation": "No confundas Froude (inercia/gravedad) con Reynolds (inercia/viscosidad), ni inviertas la ubicación del control."
+  },
+  "DEV-10": {
+    "questionId": "DEV-10",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "aspereza",
+        "label": "Mide resistencia / aspereza física de las paredes y fondo",
+        "weight": 0.9,
+        "patterns": [
+          "rugosidad",
+          "aspereza",
+          "resistencia",
+          "friccion",
+          "material"
+        ]
+      },
+      {
+        "id": "unidades",
+        "label": "NO es adimensional (tiene unidades s/m^(1/3))",
+        "weight": 1.0,
+        "patterns": [
+          "no es adimensional",
+          "tiene unidades",
+          "s/m",
+          "tiempo",
+          "longitud"
+        ]
+      },
+      {
+        "id": "efecto_v_y",
+        "label": "Si n aumenta, la velocidad V disminuye y el tirante normal yn aumenta",
+        "weight": 1.1,
+        "patterns": [
+          "velocidad disminuye",
+          "baja la velocidad",
+          "mas lento",
+          "tirante aumenta",
+          "sube el tirante",
+          "mayor tirante"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "factor_ingles",
+        "label": "Menciona el factor 1.486 en sistema inglés o valores típicos",
+        "weight": 0.3,
+        "patterns": [
+          "1.486",
+          "concreto",
+          "tierra"
+        ]
+      }
+    ],
+    "contrastRules": null,
+    "requiredNegations": [
+      "no es adimensional",
+      "no carece de unidades"
+    ],
+    "criticalErrors": [
+      "n de manning es adimensional",
+      "si aumenta n la velocidad aumenta y el tirante baja"
+    ],
+    "modelAnswer": "El coeficiente n de Manning cuantifica la aspereza física o resistencia al flujo ejercida por el material del contorno (concreto, tierra, vegetación). No es adimensional: posee unidades físicas de [s/m^(1/3)]. Si aumenta n manteniendo constantes el caudal y la pendiente, la mayor fricción frena el agua (disminuye la velocidad media V), y por continuidad (Q = AV) el flujo necesita mayor área hidráulica, por lo que aumenta el tirante normal yn.",
+    "recommendation": "Recalca siempre que n NO es adimensional y razona vía Manning + continuidad (más rugosidad → menor V → mayor y)."
+  },
+  "DEV-11": {
+    "questionId": "DEV-11",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "clave_perimetro",
+        "label": "Al acercarse a la clave superior aumenta bruscamente el perímetro mojado P",
+        "weight": 1.2,
+        "patterns": [
+          "perimetro mojado",
+          "clave",
+          "techo",
+          "boveda",
+          "aumenta el perimetro",
+          "crece el perimetro",
+          "mayor friccion"
+        ]
+      },
+      {
+        "id": "area_radio",
+        "label": "El área casi no crece y el radio hidráulico R = A/P disminuye",
+        "weight": 1.1,
+        "patterns": [
+          "area casi no",
+          "poca area",
+          "radio hidraulico disminuye",
+          "baja el radio hidraulico",
+          "r disminuye",
+          "reduce r"
+        ]
+      },
+      {
+        "id": "parcialmente_lleno",
+        "label": "Ocurre ligeramente por debajo de la clave (parcialmente lleno, y/D ~0.94 y ~0.81)",
+        "weight": 0.7,
+        "patterns": [
+          "0.94",
+          "0.938",
+          "0.81",
+          "parcialmente lleno",
+          "antes de llenarse",
+          "por debajo"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": null,
+    "requiredNegations": [],
+    "criticalErrors": [
+      "a tubo lleno siempre tiene el mayor radio hidraulico posible",
+      "cuando se llena aumenta el radio hidraulico respecto a 0.90D"
+    ],
+    "modelAnswer": "Cuando el tirante se acerca a la parte superior del círculo (clave), el cierre geométrico de la sección añade mucha longitud de pared mojada (el perímetro mojado P crece rápidamente) mientras aporta muy poca área hidráulica adicional. En consecuencia, el radio hidráulico R = A/P alcanza su máximo antes de llenarse por completo y disminuye al llegar a y/D = 1; según Manning, esto hace que la velocidad máxima ocurra cerca de y/D = 0.813 y el caudal máximo cerca de y/D = 0.938.",
+    "recommendation": "La clave física de la respuesta está en la geometría superior del círculo: crece mucho P, crece poco A → baja R → baja velocidad y caudal al llenarse del todo."
+  },
+  "DEV-12": {
+    "questionId": "DEV-12",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "aforar",
+        "label": "Aforar es medir el caudal circulante en un cauce o canal",
+        "weight": 0.8,
+        "patterns": [
+          "medir el caudal",
+          "determinar el caudal",
+          "gasto",
+          "capacidad de gasto"
+        ]
+      },
+      {
+        "id": "limni",
+        "label": "Limnímetro (lectura manual/discreta) vs. Limnígrafo (registro continuo)",
+        "weight": 1.0,
+        "patterns": [
+          "limnimetro",
+          "mira",
+          "discreta",
+          "manual",
+          "limnigrafo",
+          "continuo",
+          "grafico"
+        ]
+      },
+      {
+        "id": "molinete",
+        "label": "Correntómetro mide velocidades en verticales/franjas (0.6h o promedio 0.2h y 0.8h) y suma v_i·A_i",
+        "weight": 1.2,
+        "patterns": [
+          "verticales",
+          "franjas",
+          "dovelas",
+          "area",
+          "0.6",
+          "0.2",
+          "0.8",
+          "velocidad puntual",
+          "isovelas",
+          "sumar"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "curva_gasto",
+        "label": "Menciona curva de gasto o norma WMO",
+        "weight": 0.3,
+        "patterns": [
+          "curva de gasto",
+          "wmo",
+          "b/20"
+        ]
+      }
+    ],
+    "contrastRules": {
+      "entityA": {
+        "name": "Limnímetro",
+        "anchors": [
+          "limnimetro",
+          "mira"
+        ],
+        "valid": [
+          "discreta",
+          "manual",
+          "puntual",
+          "regla"
+        ],
+        "forbidden": [
+          "registro continuo automatico"
+        ]
+      },
+      "entityB": {
+        "name": "Limnígrafo",
+        "anchors": [
+          "limnigrafo"
+        ],
+        "valid": [
+          "continuo",
+          "automatico",
+          "grafico",
+          "crecidas"
+        ],
+        "forbidden": [
+          "solo lectura manual aislada"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "el limnigrafo mide velocidades en un punto del rio",
+      "aforar es medir la rugosidad de manning"
+    ],
+    "modelAnswer": "Aforar consiste en medir el caudal (volumen por unidad de tiempo) que circula por una sección. En estaciones hidrométricas, el limnímetro es una mira graduada para lecturas manuales puntuales de nivel, mientras el limnígrafo registra continuamente el nivel en el tiempo (vital en crecidas rápidas), ambos ligados a una curva de gasto. Con el correntómetro se divide la sección transversal en franjas verticales, se mide la velocidad puntual (a 0.6h si h < 0.6 m, o promedio de 0.2h y 0.8h si h >= 0.6 m) y se calcula Q = Σ v_i · A_i.",
+    "recommendation": "Separa claramente: (1) qué es aforar, (2) limnímetro vs. limnígrafo y (3) método área-velocidad con verticales 0.6h / 0.2h-0.8h."
+  },
+  "DEV-13": {
+    "questionId": "DEV-13",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "vertedero_desv",
+        "label": "Vertedero retiene sedimentos aguas arriba y causa alta pérdida de carga",
+        "weight": 1.1,
+        "patterns": [
+          "sedimento",
+          "azolve",
+          "acumula",
+          "perdida de carga",
+          "alta perdida",
+          "remanso"
+        ]
+      },
+      {
+        "id": "parshall_vent",
+        "label": "Parshall es autolimpiante y produce mínima pérdida de carga",
+        "weight": 1.2,
+        "patterns": [
+          "autolimpiante",
+          "pasan sedimentos",
+          "no acumula",
+          "minima perdida",
+          "baja perdida",
+          "poca perdida",
+          "garganta"
+        ]
+      },
+      {
+        "id": "eleccion",
+        "label": "Criterio de elección según sedimentos, pendiente disponible y rango de caudal",
+        "weight": 0.7,
+        "patterns": [
+          "caudales pequenos",
+          "thomson",
+          "pendiente",
+          "libre",
+          "ahogado",
+          "agua limpia"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": {
+      "entityA": {
+        "name": "Vertedero",
+        "anchors": [
+          "vertedero",
+          "thomson",
+          "francis",
+          "cipolletti"
+        ],
+        "valid": [
+          "acumula sedimentos",
+          "retiene",
+          "alta perdida",
+          "mayor perdida",
+          "caudales pequenos",
+          "agua limpia"
+        ],
+        "forbidden": [
+          "autolimpiante",
+          "minima perdida de carga"
+        ]
+      },
+      "entityB": {
+        "name": "Canaleta Parshall",
+        "anchors": [
+          "parshall",
+          "canaleta",
+          "venturi"
+        ],
+        "valid": [
+          "autolimpiante",
+          "minima perdida",
+          "baja perdida",
+          "deja pasar sedimentos",
+          "garganta"
+        ],
+        "forbidden": [
+          "retiene gran cantidad de sedimentos"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "el vertedero es autolimpiante y el parshall acumula sedimentos",
+      "la canaleta parshall genera mayor perdida de carga que un vertedero"
+    ],
+    "modelAnswer": "Un vertedero (Thomson, Francis, Cipolletti) actúa como una barrera transversal sencilla y muy precisa en agua limpia y caudales pequeños, pero genera elevada pérdida de carga (remanso) y acumula sedimentos aguas arriba alterando su calibración. La canaleta Parshall estrecha lateralmente el flujo mediante una garganta convergente-divergente sin muro de fondo: es autolimpiante (permite el paso de sólidos) y produce una pérdida de carga mínima, siendo ideal en canales agrícolas con sedimentos y poca pendiente disponible.",
+    "recommendation": "Las dos palabras clave de Parshall frente a vertedero son: autolimpiante y mínima pérdida de carga."
+  },
+  "DEV-14": {
+    "questionId": "DEV-14",
+    "points": 4,
+    "essentialConcepts": [
+      {
+        "id": "alternos_e",
+        "label": "Tirantes alternos tienen igual Energía Específica (E) para un mismo Q",
+        "weight": 1.1,
+        "patterns": [
+          "alternos",
+          "energia especifica",
+          "misma energia",
+          "igual energia"
+        ]
+      },
+      {
+        "id": "conjugados_m",
+        "label": "Tirantes conjugados tienen igual Fuerza Específica / Momentum (M) y disipan energía",
+        "weight": 1.1,
+        "patterns": [
+          "conjugados",
+          "secuentes",
+          "fuerza especifica",
+          "momentum",
+          "cantidad de movimiento",
+          "disipan energia",
+          "pierden energia"
+        ]
+      },
+      {
+        "id": "obras_alternos",
+        "label": "Alternos en transiciones suaves, escalones o estrechamientos sin pérdida apreciable",
+        "weight": 0.9,
+        "patterns": [
+          "transicion suave",
+          "escalon",
+          "estrechamiento",
+          "umbral",
+          "sin perdida"
+        ]
+      },
+      {
+        "id": "obras_conjugados",
+        "label": "Conjugados en resalto hidráulico (rápidas, vertederos, compuertas, caídas, pozas)",
+        "weight": 0.9,
+        "patterns": [
+          "resalto",
+          "rapida",
+          "vertedero",
+          "compuerta",
+          "caida",
+          "poza",
+          "cuenco"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": {
+      "entityA": {
+        "name": "Tirantes alternos",
+        "anchors": [
+          "alternos"
+        ],
+        "valid": [
+          "energia especifica",
+          "transicion suave",
+          "escalon",
+          "estrechamiento",
+          "sin perdida"
+        ],
+        "forbidden": [
+          "fuerza especifica",
+          "momentum en resalto",
+          "disipan gran energia"
+        ]
+      },
+      "entityB": {
+        "name": "Tirantes conjugados",
+        "anchors": [
+          "conjugados",
+          "secuentes"
+        ],
+        "valid": [
+          "fuerza especifica",
+          "momentum",
+          "cantidad de movimiento",
+          "resalto",
+          "rapida",
+          "compuerta",
+          "caida",
+          "poza",
+          "vertedero"
+        ],
+        "forbidden": [
+          "conservan la energia especifica",
+          "igual energia especifica"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "los tirantes conjugados conservan la energia especifica",
+      "los tirantes alternos conservan la fuerza especifica en un resalto",
+      "no existe diferencia entre alternos y conjugados"
+    ],
+    "modelAnswer": "Los tirantes alternos son dos tirantes (uno subcrítico y otro supercrítico) que poseen exactamente la misma Energía Específica para un caudal dado; se observan en transiciones suaves, estrechamientos graduales o pequeños escalones sin pérdidas apreciables. En cambio, los tirantes conjugados (o secuentes) son el par de tirantes antes y después de un resalto hidráulico que conservan la misma Fuerza Específica (Momentum), perdiendo energía por turbulencia; se observan al pie de rápidas hidráulicas, vertederos de presas, salidas de compuertas, caídas y pozas disipadoras USBR.",
+    "recommendation": "Pregunta estrella del profesor: Alternos → igual E (transición suave); Conjugados → igual M (resalto en rápidas, compuertas, caídas y presas)."
+  },
+  "DEV-15": {
+    "questionId": "DEV-15",
+    "points": 4,
+    "essentialConcepts": [
+      {
+        "id": "transicion",
+        "label": "Transición brusca de flujo supercrítico a subcrítico con rodillo turbulento",
+        "weight": 1.1,
+        "patterns": [
+          "supercritico",
+          "subcritico",
+          "brusco",
+          "turbulento",
+          "aireacion",
+          "rodillo"
+        ]
+      },
+      {
+        "id": "momentum_no_e",
+        "label": "Conserva Fuerza Específica (Momentum) y NO Energía (ΔE disipada)",
+        "weight": 1.2,
+        "patterns": [
+          "fuerza especifica",
+          "momentum",
+          "cantidad de movimiento",
+          "no conserva la energia",
+          "disipa energia",
+          "perdida de energia"
+        ]
+      },
+      {
+        "id": "proteccion",
+        "label": "Protege contra erosión / socavación aguas abajo",
+        "weight": 0.7,
+        "patterns": [
+          "socavacion",
+          "erosion",
+          "protege",
+          "disipar",
+          "frenar"
+        ]
+      },
+      {
+        "id": "estructuras",
+        "label": "Estructuras reales: rápidas, caídas, vertederos de presas, compuertas, pozas USBR",
+        "weight": 1.0,
+        "patterns": [
+          "rapida",
+          "caida",
+          "vertedero",
+          "presa",
+          "compuerta",
+          "poza",
+          "cuenco",
+          "aliviadero"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "belanger_froude",
+        "label": "Menciona Bélanger solo rectangular o Froude óptimo 4.5–9",
+        "weight": 0.3,
+        "patterns": [
+          "belanger",
+          "rectangular",
+          "estable"
+        ]
+      }
+    ],
+    "contrastRules": null,
+    "requiredNegations": [
+      "no conserva energia",
+      "no se conserva la energia",
+      "energia no se conserva",
+      "pierde energia",
+      "disipa energia"
+    ],
+    "criticalErrors": [
+      "pasa de subcritico a supercritico",
+      "en el resalto se conserva la energia especifica",
+      "el resalto acelera el agua para aumentar la erosion"
+    ],
+    "modelAnswer": "El resalto hidráulico es el paso brusco de un flujo supercrítico (rápido y somero) a un flujo subcrítico (lento y profundo) mediante un remolino muy turbulento que incorpora aire y disipa gran cantidad de energía cinética. En él no se conserva la energía específica (porque la turbulencia convierte energía mecánica en calor), sino que al ocurrir en una distancia corta se conserva la Fuerza Específica o Momentum. En ingeniería civil se observa y diseña para evitar socavación al pie de rápidas hidráulicas, caídas verticales/inclinadas, vertederos de presas, salidas de compuertas y cuencos disipadores USBR.",
+    "recommendation": "Asegúrate de indicar dirección correcta (supercrítico → subcrítico), qué se conserva (momentum, NO energía) y al menos tres estructuras reales."
+  },
+  "DEV-16": {
+    "questionId": "DEV-16",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "rect_belanger",
+        "label": "Rectangular permite Bélanger; trapezoidal obliga igualar Fuerza Específica M1 = M2",
+        "weight": 1.2,
+        "patterns": [
+          "belanger",
+          "solo rectangular",
+          "trapezoidal",
+          "fuerza especifica",
+          "momentum",
+          "m1 = m2",
+          "m1=m2"
+        ]
+      },
+      {
+        "id": "barrido",
+        "label": "Si Yt < y2 ocurre resalto barrido hacia aguas abajo",
+        "weight": 1.0,
+        "patterns": [
+          "barrido",
+          "se barre",
+          "sale de la poza",
+          "desplaza aguas abajo",
+          "aguas abajo"
+        ]
+      },
+      {
+        "id": "socavacion",
+        "label": "Peligro de erosión o socavación del cauce no protegido",
+        "weight": 0.8,
+        "patterns": [
+          "socavacion",
+          "erosion",
+          "destruye",
+          "dano"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": {
+      "entityA": {
+        "name": "Canal rectangular",
+        "anchors": [
+          "rectangular"
+        ],
+        "valid": [
+          "belanger",
+          "ecuacion cerrada"
+        ],
+        "forbidden": [
+          "no admite belanger"
+        ]
+      },
+      "entityB": {
+        "name": "Canal trapezoidal",
+        "anchors": [
+          "trapezoidal",
+          "trapecio"
+        ],
+        "valid": [
+          "fuerza especifica",
+          "momentum",
+          "m1",
+          "no aplica belanger",
+          "igualar m"
+        ],
+        "forbidden": [
+          "se resuelve directamente con belanger"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "la formula de belanger se aplica igual en canales trapezoidales",
+      "si yt es menor que y2 el resalto se ahoga dentro de la poza"
+    ],
+    "modelAnswer": "La ecuación de Bélanger es válida exclusivamente para sección rectangular; en un canal trapezoidal (o triangular) es obligatorio plantear e igualar directamente la Fuerza Específica antes y después del salto (M1 = M2), considerando el empuje hidrostático trapezoidal. Si el tirante aguas abajo (Yt) es menor que el conjugado requerido y2, la fuerza receptora es insuficiente y el resalto es barrido fuera de la poza disipadora, produciendo severa socavación aguas abajo.",
+    "recommendation": "Recuerda la regla del curso: Bélanger = SOLO rectangular; trapecio = igualar M1=M2. Y Yt < y2 = resalto barrido."
+  },
+  "DEV-17": {
+    "questionId": "DEV-17",
+    "points": 4,
+    "essentialConcepts": [
+      {
+        "id": "seccion_control",
+        "label": "Sección de control fija relación única tirante-caudal (presa, compuerta, caída)",
+        "weight": 0.9,
+        "patterns": [
+          "relacion unica",
+          "tirante y caudal",
+          "presa",
+          "compuerta",
+          "caida",
+          "punto de partida",
+          "conocido"
+        ]
+      },
+      {
+        "id": "sentido_integracion",
+        "label": "Subcrítico integra hacia aguas arriba; supercrítico hacia aguas abajo",
+        "weight": 1.1,
+        "patterns": [
+          "subcritico",
+          "aguas arriba",
+          "supercritico",
+          "aguas abajo"
+        ]
+      },
+      {
+        "id": "paso_directo",
+        "label": "Paso Directo: canales prismáticos, fija tirantes y calcula distancia sin iterar",
+        "weight": 1.0,
+        "patterns": [
+          "paso directo",
+          "prismatico",
+          "asume tirante",
+          "fija tirante",
+          "distancia",
+          "sin iterar"
+        ]
+      },
+      {
+        "id": "paso_estandar",
+        "label": "Paso Estándar: cauces naturales/irregulares, fija distancia e itera tirante",
+        "weight": 1.0,
+        "patterns": [
+          "paso estandar",
+          "natural",
+          "irregular",
+          "rio",
+          "fija distancia",
+          "progresiva",
+          "itera",
+          "tantea"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": {
+      "entityA": {
+        "name": "Paso Directo / Subcrítico",
+        "anchors": [
+          "paso directo"
+        ],
+        "valid": [
+          "prismatico",
+          "distancia",
+          "sin iterar",
+          "asume tirante"
+        ],
+        "forbidden": [
+          "cauces naturales irregulares",
+          "itera el tirante para progresiva fija"
+        ]
+      },
+      "entityB": {
+        "name": "Paso Estándar / Supercrítico",
+        "anchors": [
+          "paso estandar"
+        ],
+        "valid": [
+          "natural",
+          "irregular",
+          "rio",
+          "itera",
+          "progresiva",
+          "fija distancia"
+        ],
+        "forbidden": [
+          "solo canal prismaticos sin iterar"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "subcritico se calcula hacia aguas abajo y supercritico hacia aguas arriba",
+      "paso directo se usa en rios naturales irregulares iterando tirantes"
+    ],
+    "modelAnswer": "Una sección de control es un punto del canal donde existe una relación única entre tirante y caudal (como una caída libre, presa, vertedero o compuerta), sirviendo de arranque del cálculo FGV. En flujo subcrítico el control está aguas abajo y el perfil se calcula hacia aguas arriba; en supercrítico el control está aguas arriba y se calcula hacia aguas abajo. El Paso Directo se aplica a canales prismáticos fijando el tirante y despejando la distancia Δx sin iterar; el Paso Estándar se usa en ríos o cauces irregulares fijando la distancia/progresiva e iterando el tirante por balance de energía.",
+    "recommendation": "Verifica no cruzar los sentidos ni los métodos: Subcrítico ↑ aguas arriba; Supercrítico ↓ aguas abajo; Directo = prismático sin iterar."
+  },
+  "DEV-18": {
+    "questionId": "DEV-18",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "pendiente_m",
+        "label": "Ocurren en pendiente suave M donde tirante normal supera al crítico (yn > yc)",
+        "weight": 1.0,
+        "patterns": [
+          "pendiente suave",
+          "yn > yc",
+          "yn mayor que yc",
+          "subcritica"
+        ]
+      },
+      {
+        "id": "m1",
+        "label": "M1: tirante sube sobre yn hacia obstáculo (presa, compuerta, puente)",
+        "weight": 1.0,
+        "patterns": [
+          "m1",
+          "remanso",
+          "aumenta",
+          "sube",
+          "presa",
+          "compuerta",
+          "mayor que yn"
+        ]
+      },
+      {
+        "id": "m2",
+        "label": "M2: tirante desciende entre yn y yc hacia caída libre o quiebre empinado",
+        "weight": 1.0,
+        "patterns": [
+          "m2",
+          "abatimiento",
+          "desciende",
+          "cae",
+          "caida libre",
+          "entre yn y yc",
+          "cambio de pendiente"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": {
+      "entityA": {
+        "name": "Perfil M1",
+        "anchors": [
+          "m1",
+          "remanso"
+        ],
+        "valid": [
+          "sube",
+          "aumenta",
+          "sobre yn",
+          "presa",
+          "compuerta",
+          "embalse"
+        ],
+        "forbidden": [
+          "abatimiento hacia caida libre"
+        ]
+      },
+      "entityB": {
+        "name": "Perfil M2",
+        "anchors": [
+          "m2",
+          "abatimiento"
+        ],
+        "valid": [
+          "desciende",
+          "baja",
+          "disminuye",
+          "caida",
+          "entre yn y yc",
+          "yc"
+        ],
+        "forbidden": [
+          "remanso sobre yn tras una presa"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "en pendiente suave yn es menor que yc",
+      "m1 ocurre antes de una caida libre bajando hacia yc"
+    ],
+    "modelAnswer": "Ambas pertenecen a canales de pendiente suave (M), donde en flujo uniforme sería subcrítico (yn > yc). La curva M1 es un remanso donde el tirante supera a yn y crece hacia aguas abajo, apareciendo aguas arriba de una presa, vertedero o compuerta parcial. La curva M2 es un perfil de abatimiento donde el tirante está entre yn y yc y desciende acelerándose hacia el tirante crítico, presentándose inmediatamente aguas arriba de una caída libre o cambio a pendiente fuerte.",
+    "recommendation": "Dibuja mentalmente las líneas yn (arriba) y yc (abajo) en pendiente M: Zona 1 arriba = M1 (remanso tras presa); Zona 2 medio = M2 (bajada a caída)."
+  },
+  "DEV-19": {
+    "questionId": "DEV-19",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "funcion",
+        "label": "Conectan secciones distintas reduciendo pérdidas locales y evitando separación/remolinos",
+        "weight": 1.1,
+        "patterns": [
+          "conectar",
+          "unir",
+          "geometrias distintas",
+          "perdidas locales",
+          "separacion",
+          "remolinos",
+          "zonas muertas"
+        ]
+      },
+      {
+        "id": "rectas_alabeadas",
+        "label": "Rectas (simples) vs. alabeadas / criterio de Hinds (menor pérdida en subcrítico)",
+        "weight": 0.9,
+        "patterns": [
+          "recta",
+          "alabeada",
+          "hinds",
+          "menor perdida"
+        ]
+      },
+      {
+        "id": "ondas_cruzadas",
+        "label": "En supercrítico una transición brusca genera ondas cruzadas estacionarias que desbordan muros",
+        "weight": 1.0,
+        "patterns": [
+          "ondas cruzadas",
+          "estacionarias",
+          "desborde",
+          "supercritico",
+          "angulo"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": null,
+    "requiredNegations": [],
+    "criticalErrors": [
+      "las transiciones sirven para aumentar la separacion de flujo",
+      "en supercritico cuanto mas brusco el angulo menos ondas hay"
+    ],
+    "modelAnswer": "Las transiciones hidráulicas conectan suavemente dos tramos de diferente geometría (por ejemplo canal trapezoidal con alcantarilla, rápida o acueducto) para minimizar pérdidas locales de carga, evitar separación de flujo, remolinos y sedimentación en zonas muertas. Las transiciones alabeadas (criterio de Hinds) ofrecen menores pérdidas en flujo subcrítico que las rectas. Si en flujo supercrítico (entrada a rápidas) se usa un ángulo brusco, se forman ondas cruzadas estacionarias que elevan el nivel local y pueden desbordar los muros.",
+    "recommendation": "Recuerda: subcrítico busca suavidad contra separación/remolinos (Hinds); supercrítico exige ángulo limitado contra ondas cruzadas."
+  },
+  "DEV-20": {
+    "questionId": "DEV-20",
+    "points": 4,
+    "essentialConcepts": [
+      {
+        "id": "ana_super_collarin",
+        "label": "ANA prohíbe supercrítico (Tipos V-VI) para evitar erosión y usa collarines contra tubificación",
+        "weight": 1.2,
+        "patterns": [
+          "prohibe supercritico",
+          "erosion",
+          "socavacion",
+          "collarines",
+          "tubificacion",
+          "filtracion"
+        ]
+      },
+      {
+        "id": "mtc_bl",
+        "label": "MTC exige >= 25% de borde libre contra obstrucción por sólidos/palizada y presurización",
+        "weight": 1.0,
+        "patterns": [
+          "25",
+          "borde libre",
+          "obstruccion",
+          "palizada",
+          "aire",
+          "presurizacion",
+          "solidos"
+        ]
+      },
+      {
+        "id": "control_entrada",
+        "label": "Control entrada: depende de geometría de boca y carga H aguas arriba",
+        "weight": 0.9,
+        "patterns": [
+          "control a la entrada",
+          "control entrada",
+          "boca",
+          "geometria de entrada",
+          "carga aguas arriba"
+        ]
+      },
+      {
+        "id": "control_salida",
+        "label": "Control salida: influyen longitud, fricción n, pendiente y tirante aguas abajo",
+        "weight": 0.9,
+        "patterns": [
+          "control a la salida",
+          "control salida",
+          "longitud",
+          "friccion",
+          "aguas abajo",
+          "tirante de cola"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "cobertura_laushey",
+        "label": "Menciona cobertura mínima, luz < 6 m o enrocado Laushey",
+        "weight": 0.3,
+        "patterns": [
+          "cobertura",
+          "laushey",
+          "enrocado",
+          "6 m"
+        ]
+      }
+    ],
+    "contrastRules": {
+      "entityA": {
+        "name": "Control a la entrada",
+        "anchors": [
+          "control a la entrada",
+          "control entrada"
+        ],
+        "valid": [
+          "geometria",
+          "boca",
+          "arista",
+          "carga aguas arriba",
+          "corto"
+        ],
+        "forbidden": [
+          "depende del tirante aguas abajo y friccion del barril"
+        ]
+      },
+      "entityB": {
+        "name": "Control a la salida",
+        "anchors": [
+          "control a la salida",
+          "control salida"
+        ],
+        "valid": [
+          "longitud",
+          "friccion",
+          "rugosidad",
+          "aguas abajo",
+          "tirante de cola"
+        ],
+        "forbidden": [
+          "solo depende de la boca de entrada"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "mtc exige disenar alcantarillas al 100% de seccion llena sin borde libre",
+      "los collarines sirven para acelerar el agua dentro del tubo"
+    ],
+    "modelAnswer": "En canales de riego, el Manual ANA prohíbe alcantarillas en régimen supercrítico (Tipos V–VI) para evitar altas velocidades erosivas aguas abajo, e instala collarines transversales en suelos finos para alargar el recorrido de filtración externa e impedir fallas por tubificación. En carreteras (< 6 m de luz), el MTC exige un borde libre >= 25 % para evitar presurización, aire atrapado y taponamientos por palizada o sedimentos; además distingue control a la entrada (capacidad gobernada por forma de boca y carga aguas arriba) de control a la salida (influyen longitud, fricción y tirante aguas abajo).",
+    "recommendation": "Separa claramente ambos manuales: ANA (riego, sin supercrítico, collarines/enrocado salida/cobertura) y MTC (carreteras, BL >= 25 %, entrada vs. salida)."
+  },
+  "DEV-21": {
+    "questionId": "DEV-21",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "criterio_cruce",
+        "label": "Alcantarilla (vía sobre agua), puente-canal (cruza arriba), sifón invertido (depresión/quebrada ancha)",
+        "weight": 1.0,
+        "patterns": [
+          "alcantarilla",
+          "puente canal",
+          "acueducto",
+          "quebrada",
+          "depresion",
+          "por debajo"
+        ]
+      },
+      {
+        "id": "vasos_presion",
+        "label": "Trabaja lleno a presión por gravedad (vasos comunicantes) con ΔZ > ∑h",
+        "weight": 1.0,
+        "patterns": [
+          "vasos comunicantes",
+          "lleno a presion",
+          "a presion",
+          "gravedad",
+          "desnivel",
+          "perdidas"
+        ]
+      },
+      {
+        "id": "componentes",
+        "label": "Incluye válvula de purga en punto bajo, válvulas de aire, anclajes, rejilla y sello hidráulico",
+        "weight": 1.0,
+        "patterns": [
+          "purga",
+          "punto bajo",
+          "valvula de aire",
+          "anclaje",
+          "rejilla",
+          "desarenador",
+          "sello"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": null,
+    "requiredNegations": [],
+    "criticalErrors": [
+      "el sifon invertido siempre funciona con superficie libre parcialmente lleno",
+      "la valvula de purga de lodos se coloca en el punto mas alto"
+    ],
+    "modelAnswer": "Se proyecta una alcantarilla si el camino pasa por encima del nivel de agua; un puente-canal (acueducto) cuando conviene cruzar por encima a superficie libre; y un sifón invertido para atravesar por debajo quebradas anchas o depresiones profundas donde un puente-canal sería muy costoso. El sifón invertido trabaja totalmente lleno a presión por gravedad (vasos comunicantes) cumpliendo ΔZ > ∑h, y debe incluir desarenador y rejilla previa, sello hidráulico en la entrada, dados de anclaje en codos, válvulas de aire en crestas y válvula de purga de lodos en el punto más bajo.",
+    "recommendation": "Menciona siempre: lleno a presión (vasos comunicantes), ΔZ > pérdidas totales, purga abajo y aire arriba."
+  },
+  "DEV-22": {
+    "questionId": "DEV-22",
+    "points": 4,
+    "essentialConcepts": [
+      {
+        "id": "aireacion_vacio",
+        "label": "El chorro arrastra aire creando vacío parcial si no se ventila",
+        "weight": 1.0,
+        "patterns": [
+          "vacio",
+          "subpresion",
+          "arrastra aire",
+          "depresion"
+        ]
+      },
+      {
+        "id": "efecto_napa",
+        "label": "Sin ventilación la lámina se pega al muro, oscila/vibra, cavita y altera Rand",
+        "weight": 1.0,
+        "patterns": [
+          "pega al muro",
+          "oscila",
+          "vibracion",
+          "cavitacion",
+          "rand"
+        ]
+      },
+      {
+        "id": "n_0010",
+        "label": "n = 0.010 da mayor velocidad y energía para dimensionar poza y trayectoria",
+        "weight": 1.0,
+        "patterns": [
+          "0.010",
+          "mayor velocidad",
+          "mayor energia",
+          "poza",
+          "trayectoria"
+        ]
+      },
+      {
+        "id": "n_0014",
+        "label": "n = 0.014 da menor velocidad y mayor tirante para dimensionar altura segura de muros",
+        "weight": 1.0,
+        "patterns": [
+          "0.014",
+          "mayor tirante",
+          "altura de muros",
+          "muros",
+          "bordo"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": {
+      "entityA": {
+        "name": "Rugosidad baja (0.010)",
+        "anchors": [
+          "0.010",
+          "menor rugosidad",
+          "baja rugosidad"
+        ],
+        "valid": [
+          "mayor velocidad",
+          "mayor energia",
+          "poza",
+          "trayectoria",
+          "disipador"
+        ],
+        "forbidden": [
+          "para calcular la altura maxima de muros por tirante alto"
+        ]
+      },
+      "entityB": {
+        "name": "Rugosidad alta (0.014)",
+        "anchors": [
+          "0.014",
+          "mayor rugosidad",
+          "alta rugosidad"
+        ],
+        "valid": [
+          "mayor tirante",
+          "altura de muros",
+          "muros",
+          "desborde"
+        ],
+        "forbidden": [
+          "para obtener la maxima energia en la poza"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "n=0.010 da el mayor tirante para los muros",
+      "el tubo de ventilacion sirve para drenar agua subterranea de subpresion"
+    ],
+    "modelAnswer": "(a) En una caída vertical el chorro arrastra aire de la cámara inferior; sin tubo de ventilación se genera vacío parcial que pega la lámina al muro, produce vibraciones violentas, cavitación y distorsiona la geometría de Rand. (b) En rápidas, ANA adopta un criterio doblemente conservador: usa n = 0.010 (concreto más liso) para obtener las máximas velocidades y energía al pie con las cuales dimensionar la trayectoria y la poza disipadora; y usa n = 0.014 (mayor rugosidad) para obtener los mayores tirantes de agua con los cuales fijar la altura segura de los muros laterales.",
+    "recommendation": "No confundas ventilación del chorro (aire detrás de la napa) con lloradores (drenaje de subpresión bajo la losa)."
+  },
+  "DEV-23": {
+    "questionId": "DEV-23",
+    "points": 4,
+    "essentialConcepts": [
+      {
+        "id": "usbr_iv_iii",
+        "label": "Tipo IV para resalto oscilante (Fr 2.5–4.5); Tipo III para Fr estable (4.5–9) y V < 15 m/s con dados",
+        "weight": 1.4,
+        "patterns": [
+          "tipo iv",
+          "oscilante",
+          "tipo iii",
+          "dados",
+          "estable",
+          "15 m/s"
+        ]
+      },
+      {
+        "id": "usbr_ii_vi",
+        "label": "Tipo II para V > 15 m/s sin dados intermedios contra cavitación; Tipo VI pantalla de impacto en tuberías",
+        "weight": 1.4,
+        "patterns": [
+          "tipo ii",
+          "sin dados",
+          "cavitacion",
+          "tipo vi",
+          "impacto",
+          "pantalla"
+        ]
+      },
+      {
+        "id": "vedernikov",
+        "label": "Vedernikov > 1 indica ondas rodantes inestables que duplican tirante en rápidas",
+        "weight": 1.2,
+        "patterns": [
+          "vedernikov",
+          "ondas rodantes",
+          "roll waves",
+          "inestable",
+          "borde libre"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": {
+      "entityA": {
+        "name": "USBR Tipo III",
+        "anchors": [
+          "tipo iii",
+          "tipo 3"
+        ],
+        "valid": [
+          "dados",
+          "v < 15",
+          "menor a 15",
+          "moderada",
+          "compacta"
+        ],
+        "forbidden": [
+          "velocidades mayores a 15 sin dados"
+        ]
+      },
+      "entityB": {
+        "name": "USBR Tipo II",
+        "anchors": [
+          "tipo ii",
+          "tipo 2"
+        ],
+        "valid": [
+          "sin dados",
+          "cavitacion",
+          "mayor a 15",
+          "altas velocidades",
+          "presas grandes",
+          "umbral dentado"
+        ],
+        "forbidden": [
+          "con dados intermedios para evitar cavitacion"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "usbr tipo ii lleva dados intermedios y tipo iii no los lleva",
+      "las ondas de vedernikov ocurren en flujo laminar"
+    ],
+    "modelAnswer": "Las pozas USBR se seleccionan según Froude y velocidad de llegada: Tipo IV amortigua el oleaje del resalto oscilante (Fr 2.5–4.5); Tipo III es compacta con dientes de caída, dados amortiguadores y umbral continuo para Fr 4.5–9 y V1 < 15 m/s; Tipo II se usa en grandes presas o V1 > 15 m/s suprimiendo los dados intermedios (para evitar cavitación) y usando umbral dentado; y Tipo VI disipa chorros de tuberías/alcantarillas mediante pantalla colgante sin depender del tirante de cola. Cuando el Número de Vedernikov supera 1 en una rápida, el flujo se vuelve inestable formando ondas rodantes (roll waves) que exigen aumentar el borde libre.",
+    "recommendation": "Clave de oro: Tipo III lleva dados (<15 m/s); Tipo II quita los dados (>15 m/s, evita cavitación)."
+  },
+  "DEV-24": {
+    "questionId": "DEV-24",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "def_meh",
+        "label": "Minimiza el perímetro mojado P para A, S0 y n dados entregando máximo caudal",
+        "weight": 1.1,
+        "patterns": [
+          "menor perimetro",
+          "minimiza el perimetro",
+          "maximo caudal",
+          "ahorra concreto",
+          "revestimiento"
+        ]
+      },
+      {
+        "id": "radio_y2",
+        "label": "Radio hidráulico siempre R = y/2 (y b = 2y en rectángulo / semihexágono en trapecio)",
+        "weight": 0.9,
+        "patterns": [
+          "y/2",
+          "b = 2y",
+          "b=2y",
+          "semihexagono",
+          "semicirculo"
+        ]
+      },
+      {
+        "id": "vent_desv",
+        "label": "Ventaja: menos concreto y mejor arrastre/velocidad; Desventaja: mayor tirante y altura total (malo en roca o napa alta)",
+        "weight": 1.0,
+        "patterns": [
+          "mayor tirante",
+          "mas hondo",
+          "profundo",
+          "roca",
+          "freatico",
+          "arrastre",
+          "altura total"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": null,
+    "requiredNegations": [],
+    "criticalErrors": [
+      "meh siempre tiene un tirante menor que el canal normal ancho",
+      "en meh se maximiza el perimetro mojado para frenar el agua"
+    ],
+    "modelAnswer": "La sección de Máxima Eficiencia Hidráulica (MEH) es aquella que, para un área, pendiente y rugosidad fijas, logra el menor perímetro mojado posible y por tanto conduce el máximo caudal con mínimo gasto de revestimiento y excavación húmeda. Todo polígono MEH circunscribe un semicírculo cumpliendo siempre R = y/2 (en rectángulo b = 2y; en trapecio el más eficiente es el semihexágono). Frente a un canal normal ancho, MEH reduce el perímetro mojado (~15 %) y mejora la velocidad y arrastre de sedimentos, pero produce un tirante y mayor, lo cual resulta inconveniente si hay roca superficial o nivel freático elevado.",
+    "recommendation": "No olvides señalar tanto la ventaja (menor P / menos concreto / mayor R y V) como la desventaja constructiva (mayor tirante y)."
+  },
+  "DEV-25": {
+    "questionId": "DEV-25",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "meh",
+        "label": "MEH minimiza perímetro mojado P para ahorrar revestimiento y maximizar Q (canales revestidos)",
+        "weight": 1.2,
+        "patterns": [
+          "meh",
+          "maxima eficiencia",
+          "menor perimetro",
+          "revestido",
+          "concreto",
+          "maximo caudal"
+        ]
+      },
+      {
+        "id": "mi",
+        "label": "MI reduce pérdidas por filtración al subsuelo bajando el tirante con base ancha (canales en tierra permeable)",
+        "weight": 1.2,
+        "patterns": [
+          "minima infiltracion",
+          "filtracion",
+          "percolacion",
+          "tierra",
+          "permeable",
+          "menor tirante",
+          "mas ancha"
+        ]
+      },
+      {
+        "id": "relacion",
+        "label": "Relación b/y en MI es el doble que en MEH (y ANA usa promedio entre ambas)",
+        "weight": 0.6,
+        "patterns": [
+          "doble",
+          "4(",
+          "promedio",
+          "ana"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": {
+      "entityA": {
+        "name": "MEH",
+        "anchors": [
+          "meh",
+          "maxima eficiencia"
+        ],
+        "valid": [
+          "perimetro mojado",
+          "revestido",
+          "concreto",
+          "maximo caudal"
+        ],
+        "forbidden": [
+          "suelos permeables para minimizar infiltracion",
+          "mas ancha para bajar tirante"
+        ]
+      },
+      "entityB": {
+        "name": "Mínima Infiltración",
+        "anchors": [
+          "minima infiltracion",
+          "mi"
+        ],
+        "valid": [
+          "tierra",
+          "sin revestir",
+          "permeable",
+          "filtracion",
+          "percolacion",
+          "carga hidrostatica",
+          "ancha",
+          "menor tirante"
+        ],
+        "forbidden": [
+          "canales revestidos de concreto para ahorrar revestimiento"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "la minima infiltracion se usa en canales revestidos de concreto para ahorrar cemento",
+      "meh es mas ancha y menos profunda que minima infiltracion"
+    ],
+    "modelAnswer": "La sección de Máxima Eficiencia Hidráulica (MEH) se aplica en canales revestidos de concreto buscando el menor perímetro mojado posible para conducir el máximo caudal y reducir el costo del revestimiento. En cambio, la sección de Mínima Infiltración (MI) se aplica en canales no revestidos excavados en tierra o suelos permeables para disminuir las pérdidas de agua hacia el subsuelo, reduciendo la carga hidrostática (menor tirante) mediante una solera el doble de ancha respecto a MEH; el Manual ANA emplea una relación promedio entre ambas.",
+    "recommendation": "Asocia directo: MEH → revestidos de concreto (ahorro de pared P); MI → canales en tierra permeable (menor y, menos filtración)."
+  },
+  "DEV-26": {
+    "questionId": "DEV-26",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "funcion_bl",
+        "label": "Protege contra oleaje, curvas, obstrucciones (piedras que reducen A) e imprecisión de rugosidad",
+        "weight": 1.0,
+        "patterns": [
+          "oleaje",
+          "viento",
+          "curvas",
+          "obstruccion",
+          "piedras",
+          "rugosidad"
+        ]
+      },
+      {
+        "id": "no_avenidas",
+        "label": "NO está pensado para contener máximas avenidas o inundaciones",
+        "weight": 1.0,
+        "patterns": [
+          "no es para maximas avenidas",
+          "no para maximas avenidas",
+          "no contiene inundaciones",
+          "no es para inundaciones"
+        ]
+      },
+      {
+        "id": "velocidades",
+        "label": "V < Vmin produce sedimentación/azolve y vegetación; V > Vmax produce erosión/socavación",
+        "weight": 1.0,
+        "patterns": [
+          "sedimentacion",
+          "azolve",
+          "vegetacion",
+          "maleza",
+          "erosion",
+          "socavacion"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": null,
+    "requiredNegations": [
+      "no es para maximas avenidas",
+      "no esta pensado para avenidas",
+      "no para inundaciones",
+      "no debe contener avenidas"
+    ],
+    "criticalErrors": [
+      "el borde libre sirve principalmente para contener maximas avenidas e inundaciones",
+      "una velocidad menor a la minima causa erosion del concreto"
+    ],
+    "modelAnswer": "El Borde Libre (BL) es la revancha vertical sobre el tirante normal cuya función es absorber imprevistos operativos como oleaje por viento, sobre-elevación en curvas, asentamientos, errores en el coeficiente n y obstrucciones eventuales (por ejemplo caída de piedras que reducen el área y elevan el tirante); sin embargo, NO se diseña para contener máximas avenidas ni inundaciones (eso exige aliviaderos o regulación). Respecto a velocidades: por debajo de la mínima ocurren sedimentación (azolvamiento) y crecimiento de maleza; por encima de la máxima se erosiona el cauce o revestimiento.",
+    "recommendation": "Recalca explícitamente la advertencia del docente en cuaderno: el BL NO es para máximas avenidas."
+  },
+  "DEV-27": {
+    "questionId": "DEV-27",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "vel_max",
+        "label": "Velocidad Máxima Permisible (Fortier y Scobey) limita la velocidad media según tipo de suelo",
+        "weight": 1.0,
+        "patterns": [
+          "velocidad maxima",
+          "fortier",
+          "scobey",
+          "velocidad media"
+        ]
+      },
+      {
+        "id": "fuerza_tractiva",
+        "label": "Fuerza Tractiva (Lane) evalúa el esfuerzo cortante tangencial τ sobre fondo y taludes",
+        "weight": 1.1,
+        "patterns": [
+          "fuerza tractiva",
+          "lane",
+          "esfuerzo cortante",
+          "arrastre",
+          "tangencial"
+        ]
+      },
+      {
+        "id": "talud_critico",
+        "label": "El talud granular es más vulnerable que el fondo por acción combinada del peso propio (K < 1)",
+        "weight": 0.9,
+        "patterns": [
+          "talud",
+          "peso",
+          "gravedad",
+          "desestabiliza",
+          "factor k",
+          "mas critico"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": null,
+    "requiredNegations": [],
+    "criticalErrors": [
+      "en fuerza tractiva el fondo siempre es mas inestable que el talud granular"
+    ],
+    "modelAnswer": "El método de la Velocidad Máxima Permisible (Fortier y Scobey) es empírico y previene la erosión manteniendo la velocidad media por debajo de un límite tabulado según el suelo. En cambio, el Método de la Fuerza Tractiva (USBR / Lane) analiza físicamente el esfuerzo cortante de arrastre que ejerce el agua sobre el fondo y los taludes: en suelos granulares el talud inclinado resiste menos que el fondo horizontal (factor K < 1) porque la gravedad colabora intentando rodar la partícula hacia abajo.",
+    "recommendation": "Recuerda siempre el porqué físico de Lane: esfuerzo cortante en paredes + gravedad ayudando a deslizar partículas del talud."
+  },
+  "DEV-28": {
+    "questionId": "DEV-28",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "rug_comp",
+        "label": "Rugosidad compuesta: mismo canal simple con distintos materiales/rugosidades en fondo y taludes",
+        "weight": 1.1,
+        "patterns": [
+          "rugosidad compuesta",
+          "distintos materiales",
+          "distintas rugosidades",
+          "horton",
+          "pavlovskij",
+          "lotter",
+          "equivalente"
+        ]
+      },
+      {
+        "id": "sec_comp",
+        "label": "Sección compuesta: cauce principal unido a llanuras de inundación dividido por planos verticales",
+        "weight": 1.1,
+        "patterns": [
+          "seccion compuesta",
+          "llanura",
+          "planicie",
+          "inundacion",
+          "subdivide",
+          "vertical",
+          "cauce principal"
+        ]
+      },
+      {
+        "id": "planos_ficticios",
+        "label": "Las líneas verticales divisorias no entran al perímetro mojado sólido",
+        "weight": 0.8,
+        "patterns": [
+          "ficticia",
+          "no se suma al perimetro",
+          "no entra al perimetro",
+          "agua-agua",
+          "suma caudales"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": {
+      "entityA": {
+        "name": "Rugosidad compuesta",
+        "anchors": [
+          "rugosidad compuesta"
+        ],
+        "valid": [
+          "equivalente",
+          "materiales",
+          "horton",
+          "pavlovskij",
+          "lotter"
+        ],
+        "forbidden": [
+          "dividir llanuras de inundacion sin n equivalente"
+        ]
+      },
+      "entityB": {
+        "name": "Sección compuesta",
+        "anchors": [
+          "seccion compuesta"
+        ],
+        "valid": [
+          "llanura",
+          "planicie",
+          "inundacion",
+          "subdivide",
+          "caudales parciales"
+        ],
+        "forbidden": []
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "en seccion compuesta se suman las lineas verticales divisorias al perimetro mojado"
+    ],
+    "modelAnswer": "La rugosidad compuesta se presenta en un canal de geometría simple cuyo fondo y paredes están hechos de materiales diferentes (ej. fondo de tierra y taludes de concreto), por lo cual se calcula un n equivalente mediante Horton-Einstein, Pavlovskij o Lotter. La sección compuesta ocurre en ríos desbordados sobre llanuras de inundación: se subdivide la sección con líneas verticales ficticias entre cauce principal y planicies (sin incluir esas líneas en el perímetro mojado) para calcular y sumar los caudales parciales.",
+    "recommendation": "Distingue: Rugosidad compuesta → cambia el material en una misma caja; Sección compuesta → geometría con banquetas/llanuras de inundación."
+  },
+  "DEV-29": {
+    "questionId": "DEV-29",
+    "points": 4,
+    "essentialConcepts": [
+      {
+        "id": "bocatoma",
+        "label": "Bocatoma: capta caudal del río (azud, reja, limpia, control tubificación)",
+        "weight": 1.0,
+        "patterns": [
+          "bocatoma",
+          "capta",
+          "captar",
+          "azud",
+          "rio"
+        ]
+      },
+      {
+        "id": "desarenador",
+        "label": "Desarenador: baja velocidad para decantar arenas antes de obras/sifones",
+        "weight": 1.0,
+        "patterns": [
+          "desarenador",
+          "sedimenta",
+          "decanta",
+          "retiene arena",
+          "solidos",
+          "baja la velocidad"
+        ]
+      },
+      {
+        "id": "partidor",
+        "label": "Partidor: divide o reparte proporcionalmente el caudal a ramales",
+        "weight": 1.0,
+        "patterns": [
+          "partidor",
+          "divide",
+          "reparte",
+          "proporcional",
+          "ramales"
+        ]
+      },
+      {
+        "id": "aliviadero",
+        "label": "Aliviadero lateral: evacua excesos de caudal/lluvias para proteger el canal",
+        "weight": 1.0,
+        "patterns": [
+          "aliviadero",
+          "excedente",
+          "exceso",
+          "desborde",
+          "evacua",
+          "emergencia"
+        ]
+      }
+    ],
+    "complementaryConcepts": [
+      {
+        "id": "bligh_lane",
+        "label": "Menciona Bligh/Lane o tolva de limpia",
+        "weight": 0.3,
+        "patterns": [
+          "bligh",
+          "lane",
+          "tolva",
+          "compuerta de limpia"
+        ]
+      }
+    ],
+    "contrastRules": null,
+    "requiredNegations": [],
+    "criticalErrors": [
+      "el desarenador acelera el agua para meter piedras al sifon",
+      "el partidor sirve para evacuar lluvias al rio mientras el aliviadero divide turnos"
+    ],
+    "modelAnswer": "La bocatoma capta de forma controlada el agua desde el río hacia el canal de derivación mediante azud, reja y estructuras de limpia protegidas contra tubificación (Bligh/Lane). El desarenador ensancha y profundiza el canal aguas abajo para frenar el agua, decantar arenas y purgarlas antes de que erosionen u obstruyan el canal o un sifón. El partidor distribuye proporcionalmente el caudal hacia canales laterales. Finalmente, el aliviadero lateral descarga los excedentes pluviales o de operación sobre una cresta longitudinal para evitar desbordes.",
+    "recommendation": "Asocia cada obra a un verbo exacto: Bocatoma = captar; Desarenador = decantar/retirar arenas; Partidor = repartir; Aliviadero = aliviar excesos."
+  },
+  "DEV-30": {
+    "questionId": "DEV-30",
+    "points": 3,
+    "essentialConcepts": [
+      {
+        "id": "no_perm",
+        "label": "Caudal Q(x,t) y tirante y(x,t) varían simultáneamente en el espacio y en el tiempo",
+        "weight": 1.1,
+        "patterns": [
+          "espacio y tiempo",
+          "en el tiempo",
+          "x y t",
+          "avenida",
+          "onda",
+          "apertura de compuerta",
+          "hidrograma"
+        ]
+      },
+      {
+        "id": "dos_ecs",
+        "label": "Ecuaciones de Saint-Venant: Continuidad (masa) y Cantidad de Movimiento (momentum)",
+        "weight": 1.1,
+        "patterns": [
+          "saint-venant",
+          "saint venant",
+          "continuidad",
+          "masa",
+          "cantidad de movimiento",
+          "momentum"
+        ]
+      },
+      {
+        "id": "dif_fgv",
+        "label": "FGV permanente es estacionario en el tiempo (una curva fija dy/dx); Saint-Venant exige condiciones iniciales y de borde temporales",
+        "weight": 0.8,
+        "patterns": [
+          "fgv",
+          "estacionario",
+          "constante en el tiempo",
+          "condiciones iniciales",
+          "borde"
+        ]
+      }
+    ],
+    "complementaryConcepts": [],
+    "contrastRules": {
+      "entityA": {
+        "name": "FGV permanente",
+        "anchors": [
+          "fgv",
+          "gradualmente variado permanente"
+        ],
+        "valid": [
+          "constante en el tiempo",
+          "estacionario",
+          "no varia con el tiempo",
+          "foto fija"
+        ],
+        "forbidden": [
+          "q cambia con el tiempo en cada segundo"
+        ]
+      },
+      "entityB": {
+        "name": "Flujo No Permanente (Saint-Venant)",
+        "anchors": [
+          "saint",
+          "no permanente",
+          "transitorio"
+        ],
+        "valid": [
+          "varia con el tiempo",
+          "espacio y tiempo",
+          "avenidas",
+          "continuidad y momentum",
+          "condiciones iniciales"
+        ],
+        "forbidden": [
+          "caudal siempre constante en el tiempo"
+        ]
+      }
+    },
+    "requiredNegations": [],
+    "criticalErrors": [
+      "saint-venant asume flujo permanente y uniforme",
+      "el fgv permanente resuelve roturas rapidas de presas sin derivadas temporales"
+    ],
+    "modelAnswer": "El flujo no permanente en canales abiertos describe escurrimientos donde tanto el caudal Q(x,t) como el tirante y(x,t) cambian en el espacio y en el tiempo, como en el tránsito de avenidas fluviales, ondas de traslación o apertura súbita de compuertas. Se modela mediante las dos ecuaciones acopladas de Saint-Venant: conservación de masa (continuidad) y conservación de cantidad de movimiento. A diferencia del FGV permanente (donde el caudal es constante y se calcula un perfil espacial fijo), requiere condiciones iniciales en todo el canal y condiciones de borde variables en el tiempo.",
+    "recommendation": "Destaca claramente: variación conjunta en espacio y tiempo + dos ecuaciones de Saint-Venant (masa y momentum)."
+  }
+}

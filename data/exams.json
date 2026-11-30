@@ -1,0 +1,252 @@
+[
+  {
+    "id": "EX-01",
+    "number": 1,
+    "title": "Simulacro 01 · Fundamentos, Ley del Agua y Geometría",
+    "level": "Progresivo Inicial",
+    "durationMinutes": 40,
+    "objectiveIds": [
+      "OBJ-001",
+      "OBJ-029",
+      "OBJ-057",
+      "OBJ-082",
+      "OBJ-002",
+      "OBJ-016",
+      "OBJ-032",
+      "OBJ-045",
+      "OBJ-058",
+      "OBJ-072"
+    ],
+    "writtenIds": [
+      "DEV-01",
+      "DEV-30",
+      "DEV-02"
+    ],
+    "totalPoints": 20
+  },
+  {
+    "id": "EX-02",
+    "number": 2,
+    "title": "Simulacro 02 · Seguridad Hídrica, Tuberías y Clasificación",
+    "level": "Progresivo Inicial",
+    "durationMinutes": 40,
+    "objectiveIds": [
+      "OBJ-006",
+      "OBJ-033",
+      "OBJ-070",
+      "OBJ-087",
+      "OBJ-003",
+      "OBJ-018",
+      "OBJ-034",
+      "OBJ-046",
+      "OBJ-059",
+      "OBJ-073"
+    ],
+    "writtenIds": [
+      "DEV-03",
+      "DEV-28",
+      "DEV-05"
+    ],
+    "totalPoints": 20
+  },
+  {
+    "id": "EX-03",
+    "number": 3,
+    "title": "Simulacro 03 · Redes, RNE/IS.010, FPU y Manning",
+    "level": "Intermedio Base",
+    "durationMinutes": 40,
+    "objectiveIds": [
+      "OBJ-010",
+      "OBJ-035",
+      "OBJ-090",
+      "OBJ-004",
+      "OBJ-020",
+      "OBJ-036",
+      "OBJ-047",
+      "OBJ-060",
+      "OBJ-074",
+      "OBJ-005"
+    ],
+    "writtenIds": [
+      "DEV-04",
+      "DEV-27",
+      "DEV-08"
+    ],
+    "totalPoints": 20
+  },
+  {
+    "id": "EX-04",
+    "number": 4,
+    "title": "Simulacro 04 · Aforos, Secciones Óptimas y Energía",
+    "level": "Intermedio",
+    "durationMinutes": 40,
+    "objectiveIds": [
+      "OBJ-012",
+      "OBJ-038",
+      "OBJ-092",
+      "OBJ-007",
+      "OBJ-023",
+      "OBJ-037",
+      "OBJ-048",
+      "OBJ-061",
+      "OBJ-076",
+      "OBJ-024"
+    ],
+    "writtenIds": [
+      "DEV-06",
+      "DEV-26",
+      "DEV-14"
+    ],
+    "totalPoints": 20
+  },
+  {
+    "id": "EX-05",
+    "number": 5,
+    "title": "Simulacro 05 · Resalto Hidráulico, Remansos y Estructuras",
+    "level": "Intermedio",
+    "durationMinutes": 40,
+    "objectiveIds": [
+      "OBJ-014",
+      "OBJ-043",
+      "OBJ-081",
+      "OBJ-008",
+      "OBJ-025",
+      "OBJ-094",
+      "OBJ-099",
+      "OBJ-063",
+      "OBJ-079",
+      "OBJ-093"
+    ],
+    "writtenIds": [
+      "DEV-07",
+      "DEV-25",
+      "DEV-15"
+    ],
+    "totalPoints": 20
+  },
+  {
+    "id": "EX-06",
+    "number": 6,
+    "title": "Simulacro 06 · Alcantarillas ANA/MTC, Sifones y FGV",
+    "level": "Intermedio Avanzado",
+    "durationMinutes": 45,
+    "objectiveIds": [
+      "OBJ-017",
+      "OBJ-049",
+      "OBJ-009",
+      "OBJ-026",
+      "OBJ-097",
+      "OBJ-050",
+      "OBJ-065",
+      "OBJ-080",
+      "OBJ-085",
+      "OBJ-040"
+    ],
+    "writtenIds": [
+      "DEV-09",
+      "DEV-24",
+      "DEV-17"
+    ],
+    "totalPoints": 20
+  },
+  {
+    "id": "EX-07",
+    "number": 7,
+    "title": "Simulacro 07 · Caídas, Rápidas USBR y Fuerza Tractiva",
+    "level": "Avanzado",
+    "durationMinutes": 45,
+    "objectiveIds": [
+      "OBJ-019",
+      "OBJ-053",
+      "OBJ-011",
+      "OBJ-027",
+      "OBJ-039",
+      "OBJ-051",
+      "OBJ-066",
+      "OBJ-091",
+      "OBJ-056",
+      "OBJ-075"
+    ],
+    "writtenIds": [
+      "DEV-10",
+      "DEV-21",
+      "DEV-20"
+    ],
+    "totalPoints": 20
+  },
+  {
+    "id": "EX-08",
+    "number": 8,
+    "title": "Simulacro 08 · Contraste Normativo, Compuertas y Bocatomas",
+    "level": "Avanzado",
+    "durationMinutes": 45,
+    "objectiveIds": [
+      "OBJ-021",
+      "OBJ-095",
+      "OBJ-096",
+      "OBJ-041",
+      "OBJ-052",
+      "OBJ-067",
+      "OBJ-098",
+      "OBJ-086",
+      "OBJ-062",
+      "OBJ-077"
+    ],
+    "writtenIds": [
+      "DEV-11",
+      "DEV-19",
+      "DEV-22"
+    ],
+    "totalPoints": 20
+  },
+  {
+    "id": "EX-09",
+    "number": 9,
+    "title": "Simulacro 09 · Integración Teórica Pre-Final",
+    "level": "Nivel Examen Final",
+    "durationMinutes": 45,
+    "objectiveIds": [
+      "OBJ-022",
+      "OBJ-013",
+      "OBJ-030",
+      "OBJ-042",
+      "OBJ-054",
+      "OBJ-069",
+      "OBJ-083",
+      "OBJ-089",
+      "OBJ-064",
+      "OBJ-078"
+    ],
+    "writtenIds": [
+      "DEV-12",
+      "DEV-18",
+      "DEV-23"
+    ],
+    "totalPoints": 20
+  },
+  {
+    "id": "EX-10",
+    "number": 10,
+    "title": "Simulacro 10 · Examen Final Integral Maestro (Tipo Cátedra)",
+    "level": "Nivel Examen Final",
+    "durationMinutes": 45,
+    "objectiveIds": [
+      "OBJ-028",
+      "OBJ-015",
+      "OBJ-031",
+      "OBJ-044",
+      "OBJ-055",
+      "OBJ-071",
+      "OBJ-084",
+      "OBJ-068",
+      "OBJ-088",
+      "OBJ-100"
+    ],
+    "writtenIds": [
+      "DEV-13",
+      "DEV-16",
+      "DEV-29"
+    ],
+    "totalPoints": 20
+  }
+]

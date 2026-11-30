@@ -1,0 +1,68 @@
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+  }
+
+  .topbar,
+  .nav-wrap,
+  .exam-toolbar,
+  .no-print,
+  .btn,
+  .toolbar,
+  .written-meta {
+    display: none !important;
+  }
+
+  .main-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .a4-sheet {
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .a4-header {
+    border: 1.5px solid #000000 !important;
+    color: #000000 !important;
+  }
+
+  .question-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-bottom: 1px solid #cbd5e1 !important;
+  }
+
+  .written-textarea {
+    border: 1px solid #475569 !important;
+    min-height: 95px;
+    background: #ffffff !important;
+  }
+
+  /* Modo impresión limpia en blanco */
+  body.print-blank .feedback-box,
+  body.print-blank .score-seal,
+  body.print-blank .opt-correct,
+  body.print-blank .opt-wrong {
+    display: none !important;
+  }
+
+  body.print-blank .option-item.selected {
+    background: transparent !important;
+    border-color: #cbd5e1 !important;
+    font-weight: normal !important;
+  }
+}
